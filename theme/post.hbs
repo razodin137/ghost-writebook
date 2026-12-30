@@ -1,0 +1,38 @@
+{{!< default}}
+{{#contentFor "layout"}}book-page{{/contentFor}}
+{{#post}}
+{{#contentFor "header"}}
+{{> "sidebar-toggle"}}
+<nav class="book__navbar" data-reading-tracker-course="{{primary_tag.slug}}" data-reading-tracker-lesson="{{slug}}">
+    <div class="breadcrumbs">
+        <a href="{{@site.url}}/"><span class="for-screen-reader">All books</span></a>
+        <span class="flex-item-no-shrink">▸</span>
+        <a href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+        <span class="flex-item-no-shrink">▸</span>
+        <strong>{{title}}</strong>
+    </div>
+</nav>
+{{/contentFor}}
+
+{{#contentFor "sidebar"}}
+<menu class="sidebar__content toc flex flex-column">
+    <header>
+        <h1 class="txt-large--responsive margin-none">{{primary_tag.name}}</h1>
+    </header>
+    {{#get "posts" filter="tag:{{primary_tag.slug}}" order="published_at asc" limit="100"}}{{#foreach posts}}
+        <li class="flex min-width">
+            <a href="{{url}}" class="toc__title min-width"><span class="overflow-ellipsis">{{title}}</span></a>
+        </li>
+    {{/foreach}}{{/get}}
+</menu>
+{{/contentFor}}
+
+{{#contentFor "main"}}
+<div class="page--page" data-reading-progress-course="{{primary_tag.slug}}">
+    <article class="post">
+        <h1 class="book__title txt-xx-large txt-align-start margin-block-end">{{title}}</h1>
+        {{content}}
+    </article>
+</div>
+{{/contentFor}}
+{{/post}}

@@ -1,0 +1,21 @@
+routes:
+
+collections:
+  /courses/:
+    permalink: /courses/{slug}/
+    template: courses
+    data: page.courses
+    filter: tag:hash-course
+    order: published_at desc
+
+  /lessons/:
+    permalink: /courses/{primary_tag}/{slug}/
+    filter: tag:hash-lesson
+
+  /:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

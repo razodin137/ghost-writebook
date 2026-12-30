@@ -1,0 +1,82 @@
+/* Theme glue: the Ghost-side bits Writebook never needed. */
+
+/* The course listing and the course TOC run wider than the reading measure. */
+body:has(#main.books) #main {
+  inline-size: min(110ch, 100%);
+}
+
+/* Ghost editor cards: wide and full-width blocks stay inside the measure. */
+.kg-width-wide {
+  margin-inline: calc(var(--inline-space) * -2);
+}
+
+.kg-width-full {
+  margin-inline: calc(var(--inline-space) * -4);
+}
+
+.post__content {
+  text-align: start;
+}
+
+.post__content img {
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+/* The course TOC keeps the list/grid switch working with Ghost's markup. */
+.toc__container:where(:has(#toc-list:checked)) .toc {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--block-space) * 0.3);
+}
+
+/* Sidebar: hidden on small screens, as Writebook hides it. */
+:where(#sidebar) {
+  @media (max-width: 70ch) {
+    display: none;
+  }
+}
+
+/* Error page keeps the book measure. */
+.error-page {
+  margin-block: var(--space-2xl);
+  padding-inline: var(--inline-space);
+}
+
+.error-page p {
+  color: var(--color-muted);
+}
+
+/* Ghost's design settings can override the Writebook faces. */
+:root {
+  --gh-font-heading: var(--font-display);
+  --gh-font-body: var(--font-body);
+}
+
+/* Writebook's empty-cover.png is a small drawn cover that stretches to its grid cell. */
+.book__cover {
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+.book__cover-wrapper {
+  max-inline-size: 100%;
+}
+
+.book__sidebar {
+  max-inline-size: 100%;
+}
+
+/* Keep the empty cover from stretching into the title column. */
+.book__cover-wrapper .book__cover {
+  inline-size: 100%;
+}
+
+/* Reading pages: the prose is left-aligned inside the centred measure. */
+.page--page .post {
+  text-align: start;
+}
+
+.page--page .post h1 {
+  text-align: start;
+}

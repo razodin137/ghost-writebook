@@ -1,0 +1,125 @@
+/* Hallmark · genre: editorial · macrostructure: Long Document / Catalogue / Index-First
+ * theme: Newsprint · design-system: design.md · designed-as-app
+ * Base sheet: the reading voice. Colour, type, space and motion names all come
+ * from colors.css — nothing here declares a literal colour or font stack.
+ */
+html,
+body {
+  /* Interaction registers. Hover is a crisper rule, not a glow. */
+  --hover-color: var(--color-ink);
+  --hover-size: 0.1rem;
+  --hover-filter: brightness(1);
+
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 100%;
+  font-optical-sizing: auto;
+  line-height: 1.55;
+  overflow: unset;
+  scroll-behavior: auto;
+  text-rendering: optimizeLegibility;
+  text-size-adjust: none;
+}
+
+/* Headings are roman, always — emphasis is weight and size, never italic. */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+/* Prose emphasis stays in running text where italic belongs. */
+:where(p, li, dd, blockquote) em,
+:where(p, li, dd, blockquote) i {
+  font-style: italic;
+}
+
+a:not([class]) {
+  --hover-size: 0;
+
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: max(1px, 0.06em);
+}
+
+:is(a, button, input, textarea, .switch, .toc, .toc__title) {
+  --outline-size: max(2px, 0.08em);
+
+  caret-color: var(--color-link);
+  text-decoration: none;
+  touch-action: manipulation;
+  /* Print register: colour shifts land at once; only state changes that move
+   * (nothing here) would animate. The focus ring never animates in. */
+  transition: background-color var(--dur-micro) var(--ease-out);
+
+  /* Hover */
+  @media (any-hover: hover) {
+    &:where(:not(:active):hover) {
+      box-shadow: 0 0 0 var(--hover-size) var(--hover-color);
+    }
+  }
+
+  /* Keyboard navigation */
+  &:where(:not(:active)):focus-visible {
+    outline-width: var(--outline-size);
+    outline-color: var(--outline-color, var(--color-focus));
+    outline-offset: var(--outline-offset, calc(var(--outline-size) * 2));
+    outline-style: solid;
+  }
+
+  &:where(:focus-visible):active {
+    outline: 0;
+  }
+
+  /* Pressing */
+  &:focus:not(:focus-visible) {
+    --outline-offset: 0;
+  }
+
+  /* Disabled — three channels: dimmed, cursor, and the native attribute. */
+  &:where([disabled]):not(:hover):not(:active) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+::selection {
+  background-color: var(--color-selected);
+}
+
+:where(ul, ol):where([role="list"]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Printing — this app is already a facsimile of print. */
+@page {
+  margin: 1in;
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+}
+
+/* Turbo */
+turbo-frame {
+  display: contents;
+}
+
+/* Nicer scrollbars on Chrome 29+. This is intended for Windows machines, but */
+/* there's not a way to target Windows using CSS, so Chrome on Mac will have */
+/* slightly thinner scrollbars than normal. #C1C1C1 is the default color on Macs. */
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: 0.001dpcm) {
+  * {
+    scrollbar-color: #c1c1c1 transparent;
+    scrollbar-width: thin;
+  }
+}

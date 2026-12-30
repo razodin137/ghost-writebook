@@ -1,0 +1,24 @@
+{
+    "name": "ghost-writebook",
+    "description": "A Ghost theme that turns tags into books and posts into leaves, styled like Writebook.",
+    "version": "0.1.0",
+    "engines": {
+        "ghost": ">=6.0.0"
+    },
+    "license": "MIT",
+    "author": {
+        "name": "razodin137",
+        "email": "razodin137@users.noreply.github.com",
+        "url": "https://github.com/razodin137"
+    },
+    "keywords": [
+        "ghost",
+        "ghost-theme",
+        "courses",
+        "writebook"
+    ],
+    "config": {
+        "posts_per_page": 12,
+        "card_assets": true
+    }
+}

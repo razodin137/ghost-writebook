@@ -1,0 +1,264 @@
+/* Hallmark · genre: editorial · macrostructure: Catalogue (book table of contents)
+ * theme: Newsprint · design-system: design.md · designed-as-app
+ * The book page is a title page over a catalogue of leaves; the library card is
+ * a plate with its caption set under a hairline.
+ */
+:root {
+  /* A book's own ink. These seven are authorial choices, so they keep their
+   * chroma; they only ever fill a swatch or a drawn cover, never a surface. */
+  --theme-color--blue: oklch(69.14% 0.174 245.01);
+  --theme-color--orange: oklch(70.22% 0.2 45.1);
+  --theme-color--magenta: oklch(61.8% 0.19 354.64);
+  --theme-color--green: oklch(71.53% 0.175 155.352);
+  --theme-color--violet: oklch(56.13% 0.244 297.99);
+  --theme-color--white: oklch(100% 0 0);
+  --theme-color--black: oklch(0 0 0);
+}
+
+.books {
+  inline-size: 100%;
+}
+
+/* The book page runs as wide as the index: plate column + catalogue column. */
+body:has(#main.book) #main {
+  inline-size: min(110ch, 100%);
+}
+
+.book {
+  --cover-height: auto;
+  --space: clamp(2ch, 8%, 5ch);
+
+  container-type: unset;
+  column-gap: var(--space);
+  display: grid;
+  grid-template-columns: minmax(20%, 18dvw) 1fr;
+  inline-size: 100%;
+  padding-inline: var(--space);
+
+  @media (max-width: 70ch) {
+    grid-template-columns: 1fr;
+    padding-inline: var(--inline-space);
+  }
+}
+
+.book-access {
+  &:has(.book-access__switch:checked) {
+    .book-access__reader {
+      background-color: var(--color-accent);
+      cursor: not-allowed;
+      pointer-events: none;
+
+      img {
+        filter: invert(1);
+      }
+    }
+  }
+}
+
+.book__cover {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-plate);
+  box-shadow: 0 0 0 1px var(--color-border);
+  margin: auto;
+  transition: background var(--dur-micro) var(--ease-out);
+
+  @media (min-width: 70ch) {
+    max-block-size: var(--cover-height, 75vh);
+  }
+}
+
+/* Drawn covers: one flat rule per theme. */
+.theme--black .book__cover {
+  background: url(covers/cover-black.png) no-repeat center;
+  background-size: cover;
+}
+
+.theme--blue .book__cover {
+  background: url(covers/cover-blue.png) no-repeat center;
+  background-size: cover;
+}
+
+.theme--green .book__cover {
+  background: url(covers/cover-green.png) no-repeat center;
+  background-size: cover;
+}
+
+.theme--orange .book__cover {
+  background: url(covers/cover-orange.png) no-repeat center;
+  background-size: cover;
+}
+
+.theme--magenta .book__cover {
+  background: url(covers/cover-magenta.png) no-repeat center;
+  background-size: cover;
+}
+
+.theme--violet .book__cover {
+  background: url(covers/cover-violet.png) no-repeat center;
+  background-size: cover;
+}
+
+.theme--white .book__cover {
+  background: url(covers/cover-white.png) no-repeat center;
+  background-size: cover;
+}
+
+.btn--circle:has(#book_theme_white:checked) {
+  img.checked {
+    filter: invert(0);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    img.checked {
+      filter: invert(0);
+    }
+  }
+}
+
+.book__cover--add {
+  inset: auto 50% calc(var(--block-space) * -1) auto;
+  margin-inline-end: calc(var(--btn-size) * -0.5);
+  position: absolute;
+  z-index: var(--z-base);
+}
+
+.book__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.toc__container .book__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.book__cover-wrapper .book__title {
+  color: var(--color-always-black);
+}
+
+.book__cover-wrapper {
+  color: var(--color-always-white);
+  display: inline-grid;
+  margin: auto;
+  place-items: start;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  @media (max-width: 70ch) {
+    .book & {
+      font-size: 3em;
+    }
+  }
+
+  @media (min-width: 150ch) {
+    .book & {
+      font-size: 1.5em;
+    }
+  }
+}
+
+.book__cover--remove {
+  margin-block-start: calc(var(--block-space) * -1);
+  z-index: var(--z-base);
+}
+
+.book__form {
+  @media (max-width: 70ch) {
+    flex-direction: column;
+  }
+}
+
+.book__nav {
+  border-block-start: 1px solid var(--color-rule);
+  font-size: var(--font-small-responsive);
+  margin: var(--block-space-double) auto 0;
+  padding-block-start: var(--block-space);
+
+  .btn {
+    max-inline-size: 50ch;
+  }
+}
+
+.book__navbar {
+  .btn--placeholder {
+    display: none;
+  }
+
+  &:has(.btn.fullscreen):has(.btn.settings) {
+    .placeholder-start {
+      display: inline-flex;
+    }
+  }
+
+  &:not(:has(.btn.fullscreen)):not(:has(.btn.settings)) {
+    .placeholder-end {
+      display: inline-flex;
+    }
+  }
+}
+
+.book__sidebar {
+  inset-block-start: var(--block-space);
+  position: sticky;
+  z-index: var(--z-base);
+}
+
+/* The book's title page: display face, hairline rule beneath the block. */
+.toc__container > h1 {
+  border-block-end: 1px solid var(--color-rule);
+  padding-block-end: var(--space-lg);
+
+  > .txt-large--responsive {
+    color: var(--color-muted);
+    font-family: var(--font-body);
+  }
+}
+
+.book__toolbar {
+  border-block-end: 1px solid var(--color-rule);
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+}
+
+/* Bookmarks — the ochre ribbon that marks your place. */
+.bookmark {
+  --icon-size: 1.5em;
+
+  display: block;
+  inset: var(--progress, 0) calc(var(--icon-size) / 4) auto
+    calc(var(--icon-size) * -0.5);
+  margin-block-start: calc(var(--icon-size) * -0.5);
+  position: absolute;
+
+  .bookmark__icon {
+    display: flex;
+    flex-grow: 1;
+
+    svg {
+      block-size: var(--icon-size);
+      flex-shrink: 0;
+      inline-size: var(--icon-size);
+    }
+
+    &::after {
+      border-block-end: 0.07em dashed var(--color-marker);
+      content: "";
+      display: flex;
+      flex-grow: 1;
+      margin: auto;
+    }
+  }
+}
+
+.bookmark__link {
+  border-radius: var(--radius-plate);
+  color: var(--color-link);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: var(--z-base);
+}
+
+/* The title page sets its own display weight on the title. */

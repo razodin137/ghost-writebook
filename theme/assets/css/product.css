@@ -1,0 +1,27 @@
+.product__logo {
+  block-size: 6.5em;
+  flex-shrink: 0;
+  inline-size: 6.5em;
+}
+
+.product__wordmark {
+  --btn-gap: 0.2em;
+  --btn-icon-size: 1.8em;
+}
+
+.badge {
+  align-items: center;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
+  color: var(--color-muted);
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  gap: 0.3em;
+  padding: 0.1em var(--inline-space-half);
+
+  img {
+    block-size: 0.9em;
+    inline-size: 0.9em;
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,187 @@
+/* Hallmark · genre: editorial · theme: Newsprint · design-system: design.md
+ * Control voice: hairline outlines, square corners, semibold serif labels.
+ * Press/state changes land instantly — no motion beyond the functional.
+ */
+.btn {
+  align-items: center;
+  background-color: var(--btn-background, transparent);
+  border-radius: var(--btn-border-radius, var(--radius-btn));
+  border: var(--btn-border-size, 1px) solid
+    var(--btn-border-color, var(--color-border));
+  color: var(--btn-color, var(--color-ink));
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 1em;
+  font-weight: 600;
+  gap: var(--btn-gap, 0.5em);
+  justify-content: center;
+  min-block-size: var(--btn-size);
+  padding: var(--btn-padding, 0.45em 0.9em);
+  pointer-events: auto;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
+
+  img {
+    -webkit-touch-callout: none;
+
+    user-select: none;
+  }
+
+  /* Default icon styles */
+  &:where(:has(img, svg)) {
+    text-align: start;
+
+    img,
+    svg {
+      block-size: var(--btn-icon-size, 1.3em);
+      inline-size: var(--btn-icon-size, 1.3em);
+      max-inline-size: unset;
+    }
+
+    img:not([class]) {
+      filter: invert(0);
+
+      @media (prefers-color-scheme: dark) {
+        filter: invert(1);
+      }
+    }
+  }
+
+  /* Square control plates — the medium has corners, not capsules. */
+  &.btn--circle,
+  &:where(:has(.for-screen-reader):has(img, svg)) {
+    --btn-border-radius: var(--radius-btn);
+    --btn-padding: 0;
+
+    aspect-ratio: 1;
+    block-size: var(--btn-size);
+    display: grid;
+    inline-size: var(--btn-size);
+    place-items: center;
+
+    > * {
+      grid-area: 1/1;
+    }
+  }
+
+  /* With radios and checkboxes */
+  &:has(input[type="radio"], input[type="checkbox"]) {
+    :is(input[type="radio"], input[type="checkbox"]) {
+      appearance: none;
+      block-size: calc(var(--btn-size) - var(--outline-size));
+      border-radius: var(--btn-border-radius);
+      cursor: pointer;
+      display: flex;
+      inline-size: calc(var(--btn-size) - var(--outline-size));
+      margin: 0;
+      padding: 0;
+    }
+
+    img.checked {
+      display: none;
+    }
+  }
+
+  /* Press: the plate inks over. Instant — no spatial motion. */
+  &:where(:active) {
+    background-color: var(--color-paper-2);
+  }
+
+  &:where([disabled]),
+  &:where(:has([disabled])),
+  [disabled] &[type="submit"],
+  &[type="submit"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .btn:where(.btn--link, .btn--negative, .btn--positive, .btn--reversed)
+    :where(img:not([class])) {
+    filter: invert(1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .btn:where(.btn--link, .btn--negative, .btn--positive, .btn--reversed)
+      :where(img:not([class])) {
+      filter: invert(0);
+    }
+  }
+
+  &:has(input:checked) {
+    --btn-background: var(--color-ink);
+    --btn-border-color: var(--color-ink);
+    --btn-color: var(--color-ink-reversed);
+    --outline-color: var(--color-ink);
+
+    img {
+      filter: invert(1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      img {
+        filter: invert(0);
+      }
+    }
+
+    img.checked {
+      display: block;
+    }
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+/* Variants */
+.btn--link {
+  --btn-background: var(--color-accent);
+  --btn-border-color: var(--color-accent);
+  --btn-color: var(--color-accent-ink);
+  --outline-color: var(--color-accent);
+}
+
+.btn--negative {
+  --btn-background: var(--color-negative);
+  --btn-border-color: var(--color-negative);
+  --btn-color: var(--color-ink-reversed);
+  --outline-color: var(--color-negative);
+}
+
+.btn--placeholder {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.btn--plain {
+  --btn-border-radius: 0;
+  --btn-border-size: 0;
+  --btn-icon-size: 100%;
+  --btn-padding: 0;
+  --hover-size: 0;
+}
+
+.btn--positive {
+  --btn-background: var(--color-positive);
+  --btn-border-color: var(--color-positive);
+  --btn-color: var(--color-ink-reversed);
+  --outline-color: var(--color-positive);
+}
+
+.btn--reversed {
+  --btn-background: var(--color-ink);
+  --btn-border-color: var(--color-ink);
+  --btn-color: var(--color-ink-reversed);
+  --outline-color: var(--color-ink);
+}
+
+.btn--small {
+  font-size: 0.8em;
+}

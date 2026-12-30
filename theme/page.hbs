@@ -1,0 +1,26 @@
+{{!< default}}
+{{#contentFor "layout"}}book-page{{/contentFor}}
+
+{{#contentFor "header"}}
+<nav class="book__navbar">
+    <a href="{{@site.url}}/" class="btn" aria-label="Go back">
+        <span class="for-screen-reader">Go back</span>
+    </a>
+    <div class="breadcrumbs">
+        <a href="{{@site.url}}/"><span class="for-screen-reader">All books</span></a>
+        <span class="flex-item-no-shrink">▸</span>
+        <strong>{{title}}</strong>
+    </div>
+</nav>
+{{/contentFor}}
+
+{{#contentFor "main"}}
+<div class="page--page">
+    {{#if @page.show_title_and_feature_image}}
+    <h1 class="book__title txt-xx-large txt-align-start margin-block-end">{{title}}</h1>
+    {{/if}}
+    <article class="post">
+        {{content}}
+    </article>
+</div>
+{{/contentFor}}

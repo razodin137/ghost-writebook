@@ -1,0 +1,7 @@
+{{!< default}}
+{{#contentFor "layout"}}book-page{{/contentFor}}
+<section class="error-page flex flex-column align-center gap">
+    <h1 class="book__title txt-x-large--responsive">{{statusCode}}</h1>
+    <p>{{message}}</p>
+    <a class="btn" href="{{@site.url}}/">Back to the library</a>
+</section>

@@ -1,0 +1,10 @@
+{
+  "library": "Course library",
+  "previous_course": "Previous course",
+  "next_course": "Next course",
+  "list_view": "List view",
+  "page_view": "Page view",
+  "toggle_sidebar": "Toggle sidebar",
+  "all_books": "All books",
+  "go_back": "Go back"
+}

@@ -1,0 +1,11 @@
+{{! Book cover: the tag feature image, or the drawn cover with the title set into it. }}
+{{#if feature_image}}
+<figure class="book__cover-figure margin-none">
+    <img class="book__cover" src="{{feature_image}}" alt="Cover for {{name}}">
+</figure>
+{{else}}
+<span class="book__cover-wrapper">
+    <img class="book__cover margin-block-none center" src="{{asset "images/empty-cover.png"}}" alt="Book cover">
+    <span class="book__title overflow-line-clamp pad txt-align-start txt-tight-lines" style="--lines: 6" aria-hidden="true">{{name}}</span>
+</span>
+{{/if}}

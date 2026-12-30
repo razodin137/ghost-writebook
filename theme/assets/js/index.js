@@ -1,0 +1,37 @@
+import { initLibrary } from "./library.js"
+import { initSidebar } from "./sidebar.js"
+import { initTocView } from "./toc_view.js"
+import { markLastReadCourse } from "./reading_progress.js"
+import { observeReadingProgress } from "./reading_tracker.js"
+
+function readData(element, name) {
+  return element.dataset[name] ?? ""
+}
+
+function setupReadingProgress() {
+  const container = document.querySelector("[data-reading-progress-course]")
+  const course = container ? readData(container, "readingProgressCourse") : ""
+
+  if (course) {
+    markLastReadCourse({
+      element: container,
+      course,
+      selector: (lesson) => `#leaf_${lesson}`,
+      className: "toc__leaf--last-read"
+    })
+  }
+
+  const tracker = document.querySelector("[data-reading-tracker-course]")
+
+  if (tracker) {
+    observeReadingProgress({
+      course: readData(tracker, "readingTrackerCourse"),
+      lesson: readData(tracker, "readingTrackerLesson")
+    })
+  }
+}
+
+initSidebar()
+initLibrary()
+initTocView()
+setupReadingProgress()

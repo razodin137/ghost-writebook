@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{meta_title}}</title>
+    <link rel="stylesheet" href="{{asset "built/screen.css"}}">
+    {{ghost_head}}
+</head>
+<body class="theme--{{@site.theme}}">
+    <header id="header">
+        {{{block "header"}}}
+    </header>
+
+    <div id="toolbar">
+        {{{block "toolbar"}}}
+    </div>
+
+    <main id="main" class="{{{block "layout"}}}">
+        {{{block "main"}}}
+    </main>
+
+    <aside id="sidebar" aria-label="Table of Contents">
+        {{{block "sidebar"}}}
+    </aside>
+
+    <footer id="footer">
+        {{{block "footer"}}}
+    </footer>
+
+    <script type="module" src="{{asset "built/index.js"}}"></script>
+    {{ghost_foot}}
+</body>
+</html>

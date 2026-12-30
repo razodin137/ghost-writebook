@@ -1,0 +1,9 @@
+{
+  "minify": [ "css" ],
+  "output": [
+    {
+      "input": "assets/css/*.css",
+      "output": "assets/built/"
+    }
+  ]
+}
