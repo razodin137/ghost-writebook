@@ -364,24 +364,6 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
 
-/* sidebar.js */
-/* Sidebar state, ported from Writebook's sidebar_controller.js.
- * Remembers whether the TOC sidebar was open.
- */
-
-function initSidebar() {
-  const toggle = document.querySelector("#sidebar-toggle")
-
-  if (!toggle) {
-    return
-  }
-
-  toggle.checked = readCookie("sidebar-open") === "true"
-  toggle.addEventListener("change", () => {
-    setCookie("sidebar-open", toggle.checked.toString())
-  })
-}
-
 /* toc_view.js */
 /* TOC view preference, ported from Writebook's toc_view_controller.js.
  * Remembers list or grid across visits in a cookie.
@@ -493,7 +475,6 @@ function setupReadingProgress() {
   }
 }
 
-initSidebar()
 initLibrary()
 initTocView()
 initOffCanvas()

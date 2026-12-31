@@ -14,15 +14,6 @@ body {
     "toolbar"
     "main"
     "footer";
-
-  @media only screen and (min-width: 70ch) {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "sidebar header"
-      "sidebar toolbar"
-      "sidebar main"
-      "sidebar footer";
-  }
 }
 
 :where(#main) {
@@ -79,12 +70,6 @@ body {
   view-transition-name: header;
   z-index: var(--z-raised);
 
-  :has(#sidebar-toggle:checked) & {
-    @media (min-width: 70ch) {
-      margin-inline-start: -25vw;
-    }
-  }
-
   > nav {
     view-transition-name: nav;
   }
@@ -127,30 +112,6 @@ body:has(#main.books) #header > nav .product__wordmark {
   letter-spacing: -0.01em;
 }
 
-:where(#sidebar) {
-  background-color: var(--color-paper-2);
-  block-size: 100%;
-  border-inline-end: 1px solid var(--color-rule);
-  font-size: var(--font-medium-responsive);
-  grid-area: sidebar;
-  inline-size: 25vw;
-  max-block-size: 100%;
-  overflow: auto;
-  position: relative;
-
-  :has(#sidebar-toggle:checked) & {
-    margin-inline-start: 0;
-  }
-
-  @media (max-width: 70ch) {
-    display: none;
-  }
-
-  @media (min-width: 70ch) {
-    margin-inline-start: -25vw;
-  }
-}
-
 :where(#toolbar) {
   align-items: center;
   display: flex;
@@ -165,7 +126,7 @@ body:has(#main.books) #header > nav .product__wordmark {
   z-index: var(--z-raised);
 }
 
-:is(#header, #footer, #sidebar, #toolbar) {
+:is(#header, #footer, #toolbar) {
   @media print {
     display: none;
   }

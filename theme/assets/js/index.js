@@ -1,5 +1,4 @@
 import { initLibrary } from "./library.js"
-import { initSidebar } from "./sidebar.js"
 import { initTocView } from "./toc_view.js"
 import { initOffCanvas } from "./off_canvas.js"
 import { markLastReadCourse } from "./reading_progress.js"
@@ -32,7 +31,6 @@ function setupReadingProgress() {
   }
 }
 
-initSidebar()
 initLibrary()
 initTocView()
 initOffCanvas()
