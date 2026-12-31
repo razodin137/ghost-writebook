@@ -191,6 +191,7 @@
   &:is(a) {
     @media (hover: hover) {
       &:hover {
+        color: var(--color-accent);
         text-decoration-line: underline;
         text-decoration-thickness: 0.075em;
       }
@@ -224,6 +225,7 @@
   &:is(a) {
     @media (hover: hover) {
       &:hover {
+        color: var(--color-accent);
         text-decoration-line: underline;
         text-decoration-thickness: 0.075em;
       }

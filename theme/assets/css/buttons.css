@@ -88,9 +88,11 @@
     }
   }
 
-  /* Press: the plate inks over. Instant — no spatial motion. */
+  /* Press: the plate fills with the theme colour. Instant — no spatial motion. */
   &:where(:active) {
-    background-color: var(--color-paper-2);
+    --btn-background: var(--color-accent);
+    --btn-border-color: var(--color-accent);
+    --btn-color: var(--color-accent-ink);
   }
 
   &:where([disabled]),

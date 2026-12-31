@@ -173,6 +173,16 @@ body:has(#main.books) #header > .site-header {
   padding-block: var(--block-space);
 }
 
+/* Tag, author, authors and page views get the same running-head hairline as
+ * the post breadcrumb bar. Posts keep theirs on #toolbar. */
+body:has(#main.book-page > :is(.book, .authors-page, .page--page)):not(
+    :has(#toolbar .book__navbar)
+  )
+  #header
+  > .site-header {
+  border-block-end: 1px solid var(--color-rule);
+}
+
 #toolbar:has(.book__navbar) {
   padding-block: var(--block-space-half);
   padding-inline: clamp(var(--space-md), 4vw, var(--space-2xl));
@@ -296,12 +306,13 @@ body:has(#main.books) #header > .site-header {
 }
 
 .off-canvas a:hover {
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
 .gh-foot a:hover {
-  color: var(--color-ink);
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

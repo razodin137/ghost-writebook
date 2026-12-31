@@ -13,7 +13,7 @@ html,
 body {
   margin: 0;
   /* Interaction registers. Hover is a crisper rule, not a glow. */
-  --hover-color: var(--color-ink);
+  --hover-color: var(--color-accent);
   --hover-size: 0.1rem;
   --hover-filter: brightness(1);
 
@@ -56,6 +56,12 @@ a:not([class]) {
   text-decoration-skip-ink: auto;
   text-underline-offset: 0.18em;
   text-decoration-thickness: max(1px, 0.06em);
+
+  @media (any-hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
 }
 
 :is(a, button, input, textarea, .switch, .toc, .toc__title) {
@@ -100,7 +106,8 @@ a:not([class]) {
 }
 
 ::selection {
-  background-color: var(--color-selected);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 :where(ul, ol):where([role="list"]) {
