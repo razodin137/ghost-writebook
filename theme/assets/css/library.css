@@ -65,6 +65,10 @@ body:has(#main.books) #main {
   --shelf-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --shelf-face: var(--color-paper);
   --shelf-edge: var(--color-paper-2);
+
+  @media (max-width: 70ch) {
+    --shelf-width: clamp(9.5rem, 43.5vw, 12rem);
+  }
 }
 
 /* No JS: the wrappers dissolve so the figures fall back into the grid. */
@@ -231,7 +235,6 @@ body:has(#main.books) #main {
 
 .library--shelf.library--ready {
   display: block;
-  min-block-size: calc(100svh - 5rem);
   padding-block: clamp(var(--space-xl), 5cqi, var(--space-3xl));
   padding-inline: clamp(var(--space-md), 5cqi, var(--space-2xl));
   position: relative;

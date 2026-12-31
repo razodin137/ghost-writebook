@@ -355,7 +355,7 @@ class LibraryShelf {
     const maxVisibleDistance = compact ? 1 : MAX_VISIBLE_DISTANCE
     const baseWidth = this.books[0].offsetWidth || 160
     const baseHeight = this.books[0].offsetHeight || baseWidth * 1.6
-    const step = Math.min(baseWidth * 1.5, stageWidth * (compact ? 0.35 : 0.31))
+    const step = Math.min(baseWidth * 1.5, stageWidth * (compact ? 0.5 : 0.31))
     const selectedScale = compact ? 1.28 : 1.5
     const sideScale = compact ? 0.62 : 0.68
     const selectedOffset = ((selectedScale - 1) / 2) * baseHeight

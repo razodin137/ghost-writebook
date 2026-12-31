@@ -173,7 +173,7 @@ body:has(#main.books) #header > .site-header {
   max-inline-size: 100vw;
   block-size: 100vh;
   block-size: 100dvh;
-  padding: var(--space-2xl) var(--space-lg) var(--space-lg);
+  padding: var(--space-3xl) var(--space-lg) var(--space-lg);
   padding-block-end: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -283,8 +283,7 @@ body:has(#main.books) #header > .site-header {
   flex-wrap: wrap;
   gap: var(--space-md);
   align-items: center;
-  padding-block-start: var(--space-2xl);
-  margin-block-start: auto;
+  margin-block-start: var(--space-xl);
 }
 
 .off-canvas .gh-social-links a {
@@ -333,7 +332,7 @@ body:has(#main.books) #header > .site-header {
 }
 
 .widget-recent .recent + .recent {
-  margin-block-start: var(--space-xl);
+  margin-block-start: var(--space-lg);
 }
 
 .widget-recent .post-header {
@@ -341,7 +340,7 @@ body:has(#main.books) #header > .site-header {
 }
 
 .widget-recent .post-meta {
-  margin-block-start: var(--space-xs);
+  margin-block-start: var(--space-2xs);
   font-size: 0.9rem;
   line-height: 1.35;
   color: var(--color-muted);
