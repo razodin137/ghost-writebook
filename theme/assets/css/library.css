@@ -63,8 +63,6 @@ body:has(#main.books) #main {
   --shelf-turn: 26s;
   --shelf-enter: 760ms;
   --shelf-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --shelf-glide: 900ms;
-  --shelf-glide-ease: var(--ease-in-out);
   --shelf-face: var(--color-paper);
   --shelf-edge: var(--color-paper-2);
 }
@@ -317,13 +315,13 @@ body:has(#main.books) {
   transform-origin: 50% 50%;
   transform-style: preserve-3d;
   transition:
-    transform var(--shelf-glide) var(--shelf-glide-ease),
-    opacity var(--shelf-glide) var(--shelf-glide-ease);
+    transform 680ms var(--shelf-ease),
+    opacity 680ms var(--shelf-ease);
   will-change: transform, opacity;
 }
 
 .library--shelf.library--ready .shelf__link-position {
-  transition: transform var(--shelf-glide) var(--shelf-glide-ease);
+  transition: transform 680ms var(--shelf-ease);
 }
 
 /* The selected book: one fast turn into place, then a slow continuous turn. */
