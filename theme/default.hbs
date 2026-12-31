@@ -10,6 +10,7 @@
 </head>
 <body class="theme--{{@site.theme}}">
     <header id="header">
+        {{> "site-header"}}
         {{{block "header"}}}
     </header>
 
@@ -27,7 +28,24 @@
 
     <footer id="footer">
         {{{block "footer"}}}
+        <div class="gh-foot">
+            <div class="gh-foot-inner">
+                <div class="gh-copyright">
+                    {{@site.title}} © {{date format="YYYY"}}
+                </div>
+                {{#if @site.secondary_navigation}}
+                    <nav class="gh-foot-menu">
+                        {{navigation type="secondary"}}
+                    </nav>
+                {{/if}}
+                <div class="gh-powered-by">
+                    {{{t "Powered by {ghostlink}" ghostlink="<a href=\"https://ghost.org/\" target=\"_blank\" rel=\"noopener\">Ghost</a>"}}}
+                </div>
+            </div>
+        </div>
     </footer>
+
+    {{> "side-menu"}}
 
     <script type="module" src="{{asset "built/index.js"}}"></script>
     {{ghost_foot}}

@@ -115,7 +115,7 @@ body:has(#main.books) #main {
 }
 
 .shelf__face--back {
-  background-color: var(--shelf-edge);
+  background-color: var(--shelf-face);
   transform: rotateY(180deg) translateZ(calc(var(--shelf-depth) / 2));
 }
 
@@ -145,13 +145,19 @@ body:has(#main.books) #main {
 
 .shelf__face--spine {
   background-color: var(--shelf-edge);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 0.45rem,
+    color-mix(in oklch, var(--color-rule) 65%, transparent) 0.45rem
+      calc(0.45rem + 1px)
+  );
   transform: rotateY(-90deg) translateZ(calc(var(--shelf-width) / 2));
 }
 
 .shelf__face--pages {
   background-color: var(--shelf-face);
   background-image: repeating-linear-gradient(
-    to bottom,
+    to right,
     transparent 0 2px,
     color-mix(in oklch, var(--color-rule) 55%, transparent) 2px 3px
   );
@@ -174,16 +180,26 @@ body:has(#main.books) #main {
   transform: rotateX(-90deg) translateZ(calc(var(--shelf-height) / 2));
 }
 
-.shelf__face--front .book__cover {
+.shelf__face--front .book__cover-figure,
+.shelf__face--back .book__cover-figure {
+  block-size: 100%;
+  inline-size: 100%;
+  margin: 0;
+}
+
+.shelf__face--front .book__cover,
+.shelf__face--back .book__cover {
   block-size: 100%;
   border-radius: 0;
   box-shadow: none;
   inline-size: 100%;
   margin: 0;
   object-fit: cover;
+  object-position: center;
 }
 
-.shelf__face--front .book__cover-wrapper {
+.shelf__face--front .book__cover-wrapper,
+.shelf__face--back .book__cover-wrapper {
   block-size: 100%;
   display: grid;
   inline-size: 100%;

@@ -225,9 +225,12 @@
     padding: 0;
 
     img {
+      position: absolute;
+      inset: 0;
       block-size: 100%;
       inline-size: 100%;
       object-fit: cover;
+      object-position: center;
     }
   }
 

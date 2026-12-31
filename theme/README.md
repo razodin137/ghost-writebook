@@ -2,6 +2,8 @@
 
 A Ghost 6 theme that turns your publication into a Writebook-style course library: **tags are books, posts are pages**, and the reading experience — cover plates on a shelf, a table of contents with dotted leaders, a running head per lesson, and a cookie that remembers where you left off — is lifted from the [Writebook](https://github.com/basecamp/writebook) static-site fork in the Writebook clone (`writebook-static-site/`, not vendored here).
 
+Dope's navigation is ported on top of the Writebook shell: logo + burger header, right-hand off-canvas menu (primary nav, recent posts, recommendations, secondary links, search, social), and the copyright/secondary-nav footer.
+
 | Library shelf                             | Course table of contents              |
 | ----------------------------------------- | ------------------------------------- |
 | ![Library shelf](screenshots/library.png) | ![Course TOC](screenshots/course.png) |
@@ -13,10 +15,11 @@ A Ghost 6 theme that turns your publication into a Writebook-style course librar
 ## What it does
 
 - **Courses are tags.** Every public tag gets a book page at `/tag/<slug>/` with its feature image (or the drawn empty cover with the title set into it), its description, and a TOC of its posts in publish order.
+- **Homepage is the book shelf.** `/` and `/courses/` render the Writebook turntable over public tags: each book's cover is its tag feature image (or the drawn empty cover), selected large and the rest fanning out in perspective; arrow keys and swipe move between books.
 - **Lessons are posts.** A post whose primary tag is the course tag renders as a leaf: running-head breadcrumbs, a course sidebar, and the body in the reading measure (`65ch`).
 - **Progress is remembered.** `reading_progress_<course-slug>` is a cookie holding `lessonSlug/paragraphIndex`. The TOC marks the last-read leaf with the ochre bookmark ribbon and returning to a lesson scrolls back to the last visible paragraph. No account, no server.
-- **The Writebook look.** Newsprint tokens (`colors.css`), Newsreader + Spectral + IBM Plex Mono self-hosted, hairline rules, square corners, and the print-register motion. Styles are the Writebook stylesheets copied in and made house-clean — `assets/css/*` is the source, `assets/built/screen.css` is a plain `@import` bundle.
-- **Library shelf.** The `/` and `/courses/` templates render Writebook's turntable: selected course large, the rest fanning out in perspective, arrow keys and swipe to move.
+- **Dope navigation.** Every page carries the Dope-style top bar (site logo or title + burger) that opens the off-canvas menu with Ghost navigation, recent posts, recommendations, secondary links, search and social accounts. The footer carries copyright, secondary navigation and the Ghost credit.
+- **The Writebook look.** Newsprint tokens (`colors.css`), Newsreader + Spectral + IBM Plex Mono self-hosted, hairline rules, square corners, and the print-register motion. `assets/css/*` is the source, `assets/built/screen.css` is a plain `@import` bundle; `navigation.css` styles the ported Dope chrome with the same tokens.
 
 ## Install
 
@@ -37,6 +40,7 @@ A Ghost 6 theme that turns your publication into a Writebook-style course librar
    ```
 
    Then create a Page with slug `courses` (it picks up `page-courses.hbs`) and tag course posts `#course`, lessons `#lesson`. Without routes, courses live at `/tag/<slug>/` and lessons at `/<slug>/`.
+4. To drive the Dope navigation: set Ghost site logo (or title), primary navigation (sidebar menu), secondary navigation (sidebar "More links" + footer), and optionally social accounts, recommendations and search.
 
 ## Content conventions
 
@@ -50,17 +54,18 @@ A Ghost 6 theme that turns your publication into a Writebook-style course librar
 ## Theme layout
 
 ```
-default.hbs            layout: header / toolbar / main / sidebar / footer blocks
-index.hbs              shelf over the latest posts
+default.hbs            Writebook layout plus Dope top bar, footer and off-canvas menu
+index.hbs              book shelf over public tags (same shelf as /courses/)
 page-courses.hbs       shelf over public tags (the courses page)
 tag.hbs                course page: cover, title, blurb, TOC grid/list
 post.hbs               lesson page: breadcrumbs, sidebar, reading body
 page.hbs, error.hbs    plain page and error
-partials/              cover, course-header, sidebar-toggle, breadcrumbs
-assets/css/            Writebook stylesheets (source of truth), theme.css glue
-assets/built/          screen.css, fonts.css, index.js (bundled script), fonts, covers
+partials/              site-header, side-menu, book-shelf, cover,
+                       sidebar-toggle, breadcrumbs, icons
+assets/css/            Writebook stylesheets + navigation.css (Dope chrome), theme.css glue
+assets/built/          screen.css bundle, fonts.css, index.js, fonts, covers
 assets/js/             ES modules: reading_progress, reading_tracker, library,
-                       sidebar, toc_view, cookie/timing helpers
+                       off_canvas, sidebar, toc_view, cookie/timing helpers
 routes.yaml            optional collections and taxonomies
 ```
 
@@ -72,7 +77,7 @@ routes.yaml            optional collections and taxonomies
 node -e '
 const fs = require("fs")
 let out = ""
-for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","sidebar","toc_view","index"]) {
+for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","sidebar","toc_view","off_canvas","index"]) {
   const s = fs.readFileSync("assets/js/" + f + ".js", "utf8")
     .replace(/^import .*$/gm, "")
     .replace(/^export (async function|function|class|const|let) /gm, "$1 ")
@@ -82,9 +87,11 @@ fs.writeFileSync("assets/built/index.js", "/* Bundled theme script (generated fr
 '
 ```
 
-## Built on Writebook
+## Built on Writebook and Dope
 
-The visual system — tokens, typography, layout, shelf, TOC, sidebar, print sheet — comes from the static-site-generator fork of [basecamp/writebook](https://github.com/basecamp/writebook) in the Writebook clone (`writebook-static-site/`, not vendored here) (MIT). The progress model is its `reading_progress_*` cookie and last-read paragraph index, ported from Stimulus controllers to plain modules keyed by course/lesson slugs. Writebook's UI was an admin/edit surface; the theme keeps only the read views.
+The visual system — tokens, typography, layout, shelf, TOC, sidebar, print sheet — comes from the static-site-generator fork of [basecamp/writebook](https://github.com/basecamp/writebook) (MIT). The progress model is its `reading_progress_*` cookie and last-read paragraph index, ported from Stimulus controllers to plain modules keyed by course/lesson slugs. Writebook's UI was an admin/edit surface; the theme keeps only the read views.
+
+The navigation chrome — site header, off-canvas menu markup, and footer structure — is ported from [TryGhost/Dope](https://github.com/TryGhost/Dope) (MIT; see `LICENSE-Dope`), restyled with the Writebook tokens.
 
 ## Checks
 

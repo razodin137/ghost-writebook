@@ -6,5 +6,14 @@
   "page_view": "Page view",
   "toggle_sidebar": "Toggle sidebar",
   "all_books": "All books",
-  "go_back": "Go back"
+  "go_back": "Go back",
+  "Toggle menu": "Toggle menu",
+  "Menu": "Menu",
+  "Close": "Close",
+  "Recent posts": "Recent posts",
+  "Recommendations": "Recommendations",
+  "See all": "See all",
+  "More links": "More links",
+  "Search this site": "Search this site",
+  "Powered by {ghostlink}": "Powered by {ghostlink}"
 }

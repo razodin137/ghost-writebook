@@ -1,0 +1,26 @@
+<header class="site-header">
+    <div class="site-header__start">
+        {{#is "tag"}}
+            <a class="site-header__back" href="{{@site.url}}" aria-label="{{t "all_books"}}">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24"><path d="M21.864 9.5H10.257a.25.25 0 0 1-.174-.43l3.864-3.721a2.61 2.61 0 0 0-.075-3.682 2.61 2.61 0 0 0-3.68-.077L.4 11.289A1 1 0 0 0 .392 12.7l9.625 9.724a2.66 2.66 0 0 0 3.755-3.757l-3.729-3.733a.25.25 0 0 1 .177-.427h11.673c1.556 0 2-1.675 2-2.511A2.28 2.28 0 0 0 21.864 9.5"/></svg>
+            </a>
+        {{/is}}
+    </div>
+    <a class="logo" href="{{@site.url}}">
+        {{#match @custom.brand_display "=" "Title"}}
+            <span class="logo-text">{{@site.title}}</span>
+        {{else match @custom.brand_display "=" "Logo"}}
+            {{#if @site.logo}}
+                <img class="logo-image" src="{{@site.logo}}" alt="{{@site.title}}">
+            {{else}}
+                <span class="logo-text">{{@site.title}}</span>
+            {{/if}}
+        {{else}}
+            {{#if @site.logo}}
+                <img class="logo-image" src="{{@site.logo}}" alt="">
+            {{/if}}
+            <span class="logo-text">{{@site.title}}</span>
+        {{/match}}
+    </a>
+    <button class="burger js-burger" type="button" aria-label="{{t "Toggle menu"}}" aria-controls="off-canvas" aria-expanded="false"></button>
+</header>

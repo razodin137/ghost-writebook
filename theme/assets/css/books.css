@@ -205,6 +205,21 @@ body:has(#main.book) #main {
   z-index: var(--z-base);
 }
 
+.book__sidebar .book__cover-figure {
+  inline-size: 100%;
+  margin: 0;
+}
+
+.book__sidebar .book__cover-figure .book__cover {
+  display: block;
+  aspect-ratio: 5 / 8;
+  block-size: auto;
+  inline-size: 100%;
+  max-block-size: none;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* The book's title page: display face, hairline rule beneath the block. */
 .toc__container > h1 {
   border-block-end: 1px solid var(--color-rule);

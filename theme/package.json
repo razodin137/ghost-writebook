@@ -1,7 +1,7 @@
 {
     "name": "ghost-writebook",
-    "description": "A Ghost theme that turns tags into books and posts into leaves, styled like Writebook.",
-    "version": "0.1.0",
+    "description": "A Ghost theme that turns tags into books and posts into leaves, styled like Writebook, with Dope's navigation ported on top.",
+    "version": "0.2.0",
     "engines": {
         "ghost": ">=6.0.0"
     },
@@ -15,10 +15,22 @@
         "ghost",
         "ghost-theme",
         "courses",
-        "writebook"
+        "writebook",
+        "dope"
     ],
     "config": {
         "posts_per_page": 12,
-        "card_assets": true
+        "card_assets": true,
+        "custom": {
+            "brand_display": {
+                "type": "select",
+                "options": [
+                    "Logo and title",
+                    "Logo",
+                    "Title"
+                ],
+                "default": "Logo and title"
+            }
+        }
     }
 }
