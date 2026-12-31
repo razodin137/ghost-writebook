@@ -1,4 +1,5 @@
 import { initLibrary } from "./library.js"
+import { initSpineColor } from "./spine_color.js"
 import { initTocView } from "./toc_view.js"
 import { initPageNav } from "./page_nav.js"
 import { initBookReadingTime } from "./book_reading_time.js"
@@ -35,6 +36,7 @@ function setupReadingProgress() {
 }
 
 initLibrary()
+initSpineColor()
 initTocView()
 initPageNav()
 initBookReadingTime()

@@ -67,6 +67,11 @@
                 "description": "Text after \"3 minutes to\", e.g. read this book, complete this course",
                 "visibility": "show_reading_time:true"
             },
+            "detect_spine_color": {
+                "type": "boolean",
+                "default": true,
+                "description": "Detect spine colors from cover images. Off uses the tag color, or white."
+            },
             "background_color": {
                 "type": "color",
                 "default": "#F7F3EB",

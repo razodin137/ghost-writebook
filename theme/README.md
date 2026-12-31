@@ -15,7 +15,7 @@ Dope's navigation is ported on top of the Writebook shell: logo + burger header,
 ## What it does
 
 - **Courses are tags.** Every public tag gets a book page at `/tag/<slug>/` with its feature image, its tag color as a flat cloth cover with the title centered in the middle, or the drawn empty cover with the title set into it, plus its description and a TOC of its posts in publish order.
-- **Homepage is the book shelf.** `/` and `/courses/` render the Writebook turntable over public tags: each book's cover is its tag feature image (or its tag color cloth cover, or the drawn empty cover), selected large and the rest fanning out in perspective; arrow keys and swipe move between books.
+- **Homepage is the book shelf.** `/` and `/courses/` render the Writebook turntable over public tags: each book's cover is its tag feature image (or its tag color cloth cover, or the drawn empty cover), selected large and the rest fanning out in perspective; arrow keys and swipe move between books. A featured cover's spine cloth is sampled from its dominant hue (`assets/js/spine_color.js`); a tag's accent color overrides detection, and near-grayscale covers fall back to white. Turn off **Detect spine color** in theme settings to use the tag color or white without sampling.
 - **Lessons are posts.** A post whose primary tag is the course tag renders as a leaf: back arrow in the site header, running-head breadcrumbs, excerpt and featured image below the title, and the body in the reading measure (`65ch`).
 - **Pages without a featured image** render their title, excerpt and post content directly inside the book TOC card, clipped to the page shape.
 - **Progress is remembered.** `reading_progress_<course-slug>` is a cookie holding `lessonSlug/paragraphIndex/percent`. The TOC marks the last-read leaf with the ochre bookmark ribbon positioned at the approximate reading percentage on its page card; returning to a lesson scrolls back to the last visible paragraph. No account, no server.
@@ -67,7 +67,7 @@ partials/              site-header, side-menu, book-shelf, cover,
 assets/css/            Writebook stylesheets + navigation.css (Dope chrome), theme.css glue
 assets/built/          screen.css bundle, fonts.css, index.js, fonts, covers
 assets/js/             ES modules: reading_progress, reading_tracker, library,
-                       off_canvas, toc_view, cookie/timing helpers
+                       spine_color, off_canvas, toc_view, cookie/timing helpers
 routes.yaml            optional collections and taxonomies
 ```
 
@@ -79,7 +79,7 @@ routes.yaml            optional collections and taxonomies
 node -e '
 const fs = require("fs")
 let out = ""
-for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","toc_view","off_canvas","index"]) {
+for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","spine_color","toc_view","page_nav","book_reading_time","off_canvas","lazy_apps","index"]) {
   const s = fs.readFileSync("assets/js/" + f + ".js", "utf8")
     .replace(/^import .*$/gm, "")
     .replace(/^export (async function|function|class|const|let) /gm, "$1 ")
