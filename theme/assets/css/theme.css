@@ -604,11 +604,11 @@ body:has(#main.books) #main {
 }
 
 /* Native Ghost cards, dressed in the book's paper, hairline and serif type. */
-#main .page--page .post > .kg-card {
+#main .page--page .post > .post__content > .kg-card {
   margin-block: var(--space-xl);
 }
 
-#main .page--page .post > hr {
+#main .page--page .post > .post__content > hr {
   margin-block: var(--space-xl);
 }
 
@@ -836,13 +836,13 @@ body:has(#main.books) #main {
 }
 
 /* Ghost's built-in paywall CTA is replaced by partials/post-upgrade-cta.hbs. */
-#main .page--page .post > aside.gh-post-upgrade-cta:not(.post-upgrade-cta) {
+#main .page--page .post .gh-post-upgrade-cta:not(.post-upgrade-cta) {
   display: none;
 }
 
 /* Members paywall: preview content fades across the full viewport into a
  * hard black close; everything below continues in the same dark zone. */
-#main .page--page .post > .gh-post-upgrade-cta {
+#main .gh-post-upgrade-cta.post-upgrade-cta {
   --paywall-fade: clamp(9rem, 24vh, 15rem);
   display: block;
   inline-size: 100%;
@@ -852,11 +852,11 @@ body:has(#main.books) #main {
   z-index: 1;
 }
 
-#main .page--page .post > .gh-post-upgrade-cta--locked {
+#main .gh-post-upgrade-cta.post-upgrade-cta--locked {
   --paywall-fade: clamp(5rem, 14vh, 9rem);
 }
 
-#main .page--page .post > .gh-post-upgrade-cta::before {
+#main .gh-post-upgrade-cta.post-upgrade-cta::before {
   background-image: linear-gradient(
     180deg,
     oklch(var(--lch-always-black) / 0) 0%,
@@ -874,7 +874,7 @@ body:has(#main.books) #main {
   z-index: 2;
 }
 
-#main .page--page .post > .gh-post-upgrade-cta::after {
+#main .gh-post-upgrade-cta.post-upgrade-cta::after {
   background-color: var(--color-always-black);
   content: "";
   inset: 0 calc(50% - 50vw);
@@ -882,7 +882,7 @@ body:has(#main.books) #main {
   z-index: -1;
 }
 
-#main .page--page .gh-post-upgrade-cta-content {
+#main .gh-post-upgrade-cta.post-upgrade-cta .gh-post-upgrade-cta-content {
   align-items: flex-start;
   background: transparent !important;
   border: 0;
@@ -896,7 +896,7 @@ body:has(#main.books) #main {
   text-align: start;
 }
 
-#main .page--page .gh-post-upgrade-cta h2 {
+#main .gh-post-upgrade-cta.post-upgrade-cta h2 {
   color: var(--color-always-white);
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.4vw, 2.75rem);
@@ -907,14 +907,14 @@ body:has(#main.books) #main {
   padding: 0;
 }
 
-#main .page--page .post :where(.gh-post-upgrade-cta) p {
+#main .gh-post-upgrade-cta.post-upgrade-cta p {
   color: oklch(var(--lch-always-white) / 0.72);
   font-size: var(--text-sm);
   line-height: 1.4;
   margin: 0;
 }
 
-#main .page--page .post .gh-post-upgrade-cta .post-upgrade-cta__subheading {
+#main .gh-post-upgrade-cta.post-upgrade-cta .post-upgrade-cta__subheading {
   color: oklch(var(--lch-always-white) / 0.78);
   font-family: var(--font-body);
   font-size: var(--text-md);
@@ -924,9 +924,7 @@ body:has(#main.books) #main {
 }
 
 #main
-  .page--page
-  .post
-  .gh-post-upgrade-cta
+  .gh-post-upgrade-cta.post-upgrade-cta.paywall-cta
   .gh-post-upgrade-cta-content
   a:not(.gh-btn) {
   color: var(--color-always-white);
@@ -935,9 +933,7 @@ body:has(#main.books) #main {
 }
 
 #main
-  .page--page
-  .post
-  .gh-post-upgrade-cta
+  .gh-post-upgrade-cta.post-upgrade-cta
   .gh-post-upgrade-cta-content
   a.gh-btn {
   align-items: center;
@@ -959,9 +955,7 @@ body:has(#main.books) #main {
 }
 
 #main
-  .page--page
-  .post
-  .gh-post-upgrade-cta
+  .gh-post-upgrade-cta.post-upgrade-cta
   .gh-post-upgrade-cta-content
   a.gh-btn:hover {
   background-color: transparent;
@@ -1054,4 +1048,23 @@ body:has(#main .post-upgrade-cta) #footer .gh-foot {
 body:has(#main .post-upgrade-cta) #footer .gh-foot-social a:hover {
   background-color: var(--color-always-white);
   color: var(--color-always-black);
+}
+
+/* Locked-book markers on shelves and author TOC leaves. */
+#main .library__book .book-lock-badge {
+  align-items: center;
+  align-self: center;
+  color: var(--color-muted);
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: var(--font-small-responsive);
+  gap: 0.35em;
+  letter-spacing: 0.06em;
+  margin-block-start: var(--space-2xs);
+  text-transform: uppercase;
+}
+
+#main .library .shelf__book.library__book .book-lock-badge svg {
+  block-size: 0.9rem;
+  inline-size: 0.9rem;
 }

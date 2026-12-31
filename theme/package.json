@@ -95,6 +95,11 @@
                 "type": "color",
                 "default": "#F7F3EB",
                 "description": "Light-mode page background color. Default: #F7F3EB"
+            },
+            "locked_books": {
+                "type": "text",
+                "default": "",
+                "description": "Lock tags by slug: architecture=members; design=paid; travel=tiers:Tier One|Tier Two"
             }
         }
     }

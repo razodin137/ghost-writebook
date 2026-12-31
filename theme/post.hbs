@@ -32,7 +32,7 @@
 {{/contentFor}}
 
 {{#contentFor "main"}}
-<div class="page--page" data-reading-progress-course="{{primary_tag.slug}}">
+<div class="page--page" data-reading-progress-course="{{primary_tag.slug}}" data-book-slugs="{{#foreach tags}}{{slug}}{{#unless @last}},{{/unless}}{{/foreach}}">
     <article class="post">
         {{#if @custom.show_published_dates}}
             {{> "post-meta"}}
@@ -78,7 +78,9 @@
                 {{/if}}
             </figure>
         {{/if}}
-        {{content}}
+        <div class="post__content">
+            {{content}}
+        </div>
         {{#unless access}}
             {{> "post-upgrade-cta"}}
         {{/unless}}

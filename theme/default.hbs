@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}">
+<html lang="{{@site.locale}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}" data-book-locks="{{@custom.locked_books}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,6 +76,7 @@
     {{> "side-menu"}}
 
     <script type="module" src="{{asset "built/index.js"}}"></script>
+    <script type="module" src="{{asset "js/book_locks.js"}}"></script>
     {{ghost_foot}}
 </body>
 </html>
