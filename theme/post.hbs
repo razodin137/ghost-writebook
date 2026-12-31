@@ -90,10 +90,22 @@
             {{/if}}
         {{/if}}
         {{#if @custom.show_comments}}
-            {{#if comments}}
-                <section class="post__comments" aria-label="Comments">
-                    {{comments title="Comments"}}
-                </section>
+            {{#if @site.comments_enabled}}
+                {{#if access}}
+                    <details class="post__comments">
+                        <summary class="post__comments-summary">
+                            <span class="post__comments-label">{{t "Join the Conversation"}}</span>
+                            <span class="post__comments-separator" aria-hidden="true">—</span>
+                            {{comment_count class="post__comments-count" empty="0 comments" singular="comment" plural="comments"}}
+                            <span class="post__comments-chevron" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"/></svg>
+                            </span>
+                        </summary>
+                        <div class="post__comments-body">
+                            {{comments title="Comments"}}
+                        </div>
+                    </details>
+                {{/if}}
             {{/if}}
         {{/if}}
     </article>

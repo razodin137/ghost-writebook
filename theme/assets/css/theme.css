@@ -70,6 +70,10 @@ body:has(#main.books) #main {
   text-align: start;
 }
 
+#footer {
+  overflow-anchor: none;
+}
+
 .page--page .post__meta {
   display: flex;
   flex-wrap: wrap;
@@ -434,41 +438,77 @@ body:has(#main.books) #main {
   font-size: var(--font-small-responsive);
 }
 
-/* Ghost's member comments, framed as the leaf's closing note. */
+/* Ghost's member comments, collapsed behind a Join the Conversation prompt. */
 .page--page .post__comments {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   margin-block-start: var(--space-2xl);
-  padding-block-start: var(--space-lg);
-  border-block-start: 1px solid var(--color-rule);
+  overflow-anchor: none;
   text-align: start;
 }
 
-.page--page .post__comments .comments {
+.page--page .post__comments-summary {
+  align-items: center;
+  cursor: pointer;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.page--page .post__comments .comments-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-md);
-}
-
-.page--page .post__comments .comments h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-large-responsive);
-  font-weight: 600;
-}
-
-.page--page .post__comments .comment-count {
-  color: var(--color-muted);
+  gap: var(--space-xs);
+  list-style: none;
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
   font-size: var(--font-small-responsive);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page--page .post__comments-summary::-webkit-details-marker {
+  display: none;
+}
+
+.page--page .post__comments-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+#main
+  .page--page
+  .post__comments
+  .post__comments-summary
+  .post__comments-chevron
+  svg {
+  block-size: 1rem;
+  inline-size: 1rem;
+}
+
+.page--page .post__comments[open] .post__comments-chevron {
+  transform: rotate(180deg);
+}
+
+.page--page .post__comments-separator {
+  color: var(--color-muted);
+}
+
+.page--page .post__comments-count {
+  color: var(--color-muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
-.page--page .post__comments #ghost-comments-root {
+.page--page .post__comments-body {
+  border-block-start: 1px solid var(--color-rule);
+  padding: var(--space-lg);
+}
+
+.page--page .post__comments-body #ghost-comments-root {
   inline-size: 100%;
   min-inline-size: 0;
+}
+
+.page--page .post__comments * {
+  overflow-anchor: none;
 }
