@@ -34,6 +34,7 @@
         {{#if @site.members_enabled}}
             {{#if @member}}
                 {{#unless @member.paid}}
+                    <a class="btn btn--small site-header__account" href="#/portal/account" data-portal="account">{{t "Account"}}</a>
                     <a class="btn btn--link btn--small site-header__cta" href="#/portal/account/plans" data-portal="account/plans" aria-label="{{t "Upgrade to Paid"}}">
                         <span class="site-header__cta-full">{{t "Upgrade to Paid"}}</span>
                         <span class="site-header__cta-short" aria-hidden="true">{{t "Upgrade"}}</span>

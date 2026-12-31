@@ -44,7 +44,7 @@
     <footer id="footer">
         {{{block "footer"}}}
         <div class="gh-foot">
-            <div class="gh-foot-social">
+            <div class="gh-foot-social{{#if @member}} gh-foot-social--compact{{/if}}">
                 {{#social_accounts @site}}
                     <a href="{{href}}" target="_blank" rel="noopener" aria-label="{{name}}">
                         {{#> (concat "icons/" type)}}
