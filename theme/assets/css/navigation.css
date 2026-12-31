@@ -100,6 +100,21 @@ body:has(#main.books) #header > .site-header {
   padding-block: var(--block-space);
 }
 
+#toolbar:has(.book__navbar) {
+  padding-block: var(--block-space-half);
+  background-color: var(--color-paper);
+  border-block-end: 1px solid var(--color-rule);
+  z-index: var(--z-sticky);
+}
+
+.book__navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-width: 0;
+}
+
 /* Off-canvas menu and dimmer. */
 .gh-navigation-open {
   overflow: hidden;
