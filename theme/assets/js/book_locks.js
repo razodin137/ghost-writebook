@@ -363,6 +363,7 @@ function lockPostPage(page, lock, member) {
   }
 
   page.querySelectorAll(".post > .post-upgrade-cta").forEach((element) => element.remove())
+  page.querySelectorAll(".post .post__comments").forEach((element) => element.remove())
   content.hidden = true
   content.insertAdjacentElement("afterend", createLockCta(lock, member, "post"))
 }
