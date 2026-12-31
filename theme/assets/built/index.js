@@ -187,12 +187,23 @@ class LibraryShelf {
     if (index !== this.#index) {
       event.preventDefault()
       this.#select(index)
+      this.element.focus({ preventScroll: true })
     } else if (!event.target.closest("a")) {
       openBook(book)
     }
   }
 
   #onKeydown(event) {
+    if (event.key === "Enter") {
+      if (event.target.closest("a, button, input, select, textarea")) {
+        return
+      }
+
+      event.preventDefault()
+      openBook(this.books[this.#index])
+      return
+    }
+
     if (event.key === "ArrowLeft") {
       event.preventDefault()
       this.#select(this.#index - 1, { focus: true })
