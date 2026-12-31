@@ -30,5 +30,20 @@
             <span class="logo-text">{{@site.title}}</span>
         {{/match}}
     </a>
-    <button class="burger js-burger" type="button" aria-label="{{t "Toggle menu"}}" aria-controls="off-canvas" aria-expanded="false"></button>
+    <div class="site-header__actions">
+        {{#if @site.members_enabled}}
+            {{#if @member}}
+                {{#unless @member.paid}}
+                    <a class="btn btn--link btn--small site-header__cta" href="#/portal/account/plans" data-portal="account/plans" aria-label="{{t "Upgrade to Paid"}}">
+                        <span class="site-header__cta-full">{{t "Upgrade to Paid"}}</span>
+                        <span class="site-header__cta-short" aria-hidden="true">{{t "Upgrade"}}</span>
+                    </a>
+                {{/unless}}
+            {{else}}
+                <a class="btn btn--link btn--small site-header__cta" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
+            {{/if}}
+        {{/if}}
+        <button class="gh-icon-btn site-header__search" type="button" aria-label="{{t "Search this site"}}" data-ghost-search>{{> "icons/search"}}</button>
+        <button class="burger js-burger" type="button" aria-label="{{t "Toggle menu"}}" aria-controls="off-canvas" aria-expanded="false"></button>
+    </div>
 </header>

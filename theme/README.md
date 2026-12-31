@@ -22,6 +22,7 @@ Dope's navigation is ported on top of the Writebook shell: logo + burger header,
 - **Dope navigation.** Every page carries the Dope-style top bar (site logo or title + burger) that opens the off-canvas menu with Ghost navigation, recent posts, recommendations, secondary links, search and social accounts. The footer carries copyright, secondary navigation and the Ghost credit.
 - **The Writebook look.** Newsprint tokens (`colors.css`), Newsreader + Spectral + IBM Plex Mono self-hosted, hairline rules, square corners, and the print-register motion. `assets/css/*` is the source, `assets/built/screen.css` is a plain `@import` bundle; `navigation.css` styles the ported Dope chrome with the same tokens.
 - **Selectable background color.** Ghost Admin → Settings → Design & branding → Theme settings → Background color sets the light-mode page background (default `#F7F3EB`, the Newsprint paper); dark mode keeps the night edition.
+- **Comments on posts.** Ghost's member comments render below every post by default when Comments are enabled in Ghost Admin → Settings → Membership. Turn off **Show comments** in Theme settings to hide the section.
 
 ## Install
 

@@ -114,3 +114,42 @@ body:has(#main.books) #main {
   color: var(--color-muted);
   font-size: var(--font-small-responsive);
 }
+
+/* Ghost's member comments, framed as the leaf's closing note. */
+.page--page .post__comments {
+  margin-block-start: var(--space-2xl);
+  padding-block-start: var(--space-lg);
+  border-block-start: 1px solid var(--color-rule);
+  text-align: start;
+}
+
+.page--page .post__comments .comments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.page--page .post__comments .comments-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.page--page .post__comments .comments h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-large-responsive);
+  font-weight: 600;
+}
+
+.page--page .post__comments .comment-count {
+  color: var(--color-muted);
+  font-size: var(--font-small-responsive);
+  white-space: nowrap;
+}
+
+.page--page .post__comments #ghost-comments-root {
+  inline-size: 100%;
+  min-inline-size: 0;
+}

@@ -61,6 +61,11 @@
                 "default": true,
                 "description": "Show reading time on posts and book pages"
             },
+            "show_comments": {
+                "type": "boolean",
+                "default": true,
+                "description": "Show the comments section on posts"
+            },
             "reading_time_suffix": {
                 "type": "text",
                 "default": "read this book",

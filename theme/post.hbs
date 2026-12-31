@@ -69,6 +69,13 @@
             </figure>
         {{/if}}
         {{content}}
+        {{#if @custom.show_comments}}
+            {{#if comments}}
+                <section class="post__comments" aria-label="Comments">
+                    {{comments title="Comments"}}
+                </section>
+            {{/if}}
+        {{/if}}
     </article>
 </div>
 {{/contentFor}}
