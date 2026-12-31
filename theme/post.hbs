@@ -5,7 +5,7 @@
 <nav class="book__navbar" data-reading-tracker-course="{{primary_tag.slug}}" data-reading-tracker-lesson="{{slug}}">
     <div class="book__page-nav-slot book__page-nav-slot--prev">
         {{#prev_post in="primary_tag"}}
-            <a class="btn btn--small book__page-nav" href="{{url}}" aria-label="Previous page: {{title}}">
+            <a class="btn btn--small book__page-nav" href="{{url}}" aria-label="Previous page: {{title}}" aria-keyshortcuts="ArrowLeft">
                 <span aria-hidden="true">←</span>
                 <span class="book__page-nav-label" aria-hidden="true">Prev. page</span>
             </a>
@@ -20,7 +20,7 @@
     </div>
     <div class="book__page-nav-slot book__page-nav-slot--next">
         {{#next_post in="primary_tag"}}
-            <a class="btn btn--small book__page-nav" href="{{url}}" aria-label="Next page: {{title}}">
+            <a class="btn btn--small book__page-nav" href="{{url}}" aria-label="Next page: {{title}}" aria-keyshortcuts="ArrowRight">
                 <span class="book__page-nav-label" aria-hidden="true">Next page</span>
                 <span aria-hidden="true">→</span>
             </a>
