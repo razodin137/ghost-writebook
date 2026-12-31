@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>{{meta_title}}</title>
+    {{#is "home"}}
+        {{#get "tags" filter="visibility:public" order="created_at asc" limit="1"}}
+            {{#foreach tags}}
+                {{#if feature_image}}
+                    <link rel="preload" as="image" href="{{img_url feature_image size="m" format="webp"}}" imagesrcset="{{img_url feature_image size="s" format="webp"}} 320w, {{img_url feature_image size="m" format="webp"}} 600w" imagesizes="(max-width: 70ch) 60vw, 240px" fetchpriority="high">
+                {{/if}}
+            {{/foreach}}
+        {{/get}}
+    {{/is}}
     <link rel="stylesheet" href="{{asset "built/screen.css"}}">
     {{ghost_head}}
 </head>

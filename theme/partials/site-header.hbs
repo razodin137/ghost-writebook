@@ -19,13 +19,13 @@
             <span class="logo-text">{{@site.title}}</span>
         {{else match @custom.brand_display "=" "Logo"}}
             {{#if @site.logo}}
-                <img class="logo-image" src="{{@site.logo}}" alt="{{@site.title}}">
+                <img class="logo-image" src="{{img_url @site.logo size="s" format="webp"}}" srcset="{{img_url @site.logo size="xs" format="webp"}} 160w, {{img_url @site.logo size="s" format="webp"}} 320w" sizes="160px" alt="{{@site.title}}">
             {{else}}
                 <span class="logo-text">{{@site.title}}</span>
             {{/if}}
         {{else}}
             {{#if @site.logo}}
-                <img class="logo-image" src="{{@site.logo}}" alt="">
+                <img class="logo-image" src="{{img_url @site.logo size="s" format="webp"}}" srcset="{{img_url @site.logo size="xs" format="webp"}} 160w, {{img_url @site.logo size="s" format="webp"}} 320w" sizes="160px" alt="">
             {{/if}}
             <span class="logo-text">{{@site.title}}</span>
         {{/match}}

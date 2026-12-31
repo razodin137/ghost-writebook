@@ -1,7 +1,15 @@
 {{! Book cover: the tag feature image, or the drawn cover with the title set into it. }}
 {{#if feature_image}}
 <figure class="book__cover-figure margin-none">
-    <img class="book__cover" src="{{feature_image}}" alt="Cover for {{name}}">
+    <img
+        class="book__cover"
+        srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                {{img_url feature_image size="m" format="webp"}} 600w,
+                {{img_url feature_image size="l" format="webp"}} 960w"
+        sizes="(max-width: 70ch) 60vw, 240px"
+        src="{{img_url feature_image size="m" format="webp"}}"
+        alt="Cover for {{name}}"
+    >
 </figure>
 {{else}}
 <span class="book__cover-wrapper">

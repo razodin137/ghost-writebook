@@ -44,11 +44,11 @@
                         <a href="{{url}}" class="toc__link" aria-hidden="true"></a>
                         {{#if feature_image}}
                             <img
-                                srcset="{{img_url feature_image size="s"}} 300w,
-                                        {{img_url feature_image size="m"}} 750w,
-                                        {{img_url feature_image size="l"}} 960w"
+                                srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                                        {{img_url feature_image size="m" format="webp"}} 600w,
+                                        {{img_url feature_image size="l" format="webp"}} 960w"
                                 sizes="(min-width: 70ch) 12rem, 30vw"
-                                src="{{img_url feature_image size="m"}}"
+                                src="{{img_url feature_image size="m" format="webp"}}"
                                 alt=""
                                 loading="lazy"
                             >
