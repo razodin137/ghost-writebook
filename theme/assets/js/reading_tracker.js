@@ -19,11 +19,19 @@ export async function observeReadingProgress({ course, lesson }) {
     visibleParagraphs,
     onUpdate: (index) => {
       lastReadParagraphIndex = index
-      storeReadingProgress(course, lesson, lastReadParagraphIndex)
+      storeProgress()
     }
   })
 
-  storeReadingProgress(course, lesson, lastReadParagraphIndex)
+  storeProgress()
+
+  function storeProgress() {
+    storeReadingProgress(course, lesson, lastReadParagraphIndex, progressPercent())
+  }
+
+  function progressPercent() {
+    return paragraphs.length > 1 ? (lastReadParagraphIndex / (paragraphs.length - 1)) * 100 : 0
+  }
 }
 
 function scrollToLastReadParagraph({ paragraphs, course, lesson }) {

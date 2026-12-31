@@ -46,12 +46,29 @@
   display: none;
 
   .toc__leaf--last-read & {
-    display: inline-flex;
+    display: flex;
+    align-items: center;
+  }
+
+  .toc__container:where(:has(#toc-list:checked)) & {
+    order: 2;
   }
 
   .toc__container:where(:has(#toc-grid:checked)) & {
-    inset: calc(var(--icon-size) * -0.33) 0 auto calc(var(--icon-size) * -0.5);
+    --icon-size: 2.1em;
+
     position: absolute;
+    inset: clamp(0.75rem, var(--progress, 0%), calc(100% - 0.75rem)) 0 auto;
+    z-index: var(--z-base);
+    pointer-events: none;
+    transform: translateY(-50%);
+
+    &::after {
+      flex-grow: 1;
+      margin: auto;
+      content: "";
+      border-block-end: 2px dashed var(--color-marker);
+    }
   }
 
   svg {
@@ -316,7 +333,11 @@
   }
 
   .toc__container:where(:has(#toc-list:checked)) & {
-    display: none;
+    display: contents;
+
+    > :not(.toc__bookmark) {
+      display: none;
+    }
   }
 
   .heading__link {

@@ -3,12 +3,28 @@
 {{#post}}
 {{#contentFor "toolbar"}}
 <nav class="book__navbar" data-reading-tracker-course="{{primary_tag.slug}}" data-reading-tracker-lesson="{{slug}}">
+    <div class="book__page-nav-slot book__page-nav-slot--prev">
+        {{#prev_post in="primary_tag"}}
+            <a class="btn btn--small book__page-nav" href="{{url}}" aria-label="Previous page: {{title}}">
+                <span aria-hidden="true">←</span>
+                <span class="book__page-nav-label" aria-hidden="true">Prev. page</span>
+            </a>
+        {{/prev_post}}
+    </div>
     <div class="breadcrumbs">
         <a href="{{@site.url}}/"><span class="for-screen-reader">All books</span></a>
         <span class="flex-item-no-shrink">▸</span>
         <a href="{{primary_tag.url}}">{{primary_tag.name}}</a>
         <span class="flex-item-no-shrink">▸</span>
         <strong>{{title}}</strong>
+    </div>
+    <div class="book__page-nav-slot book__page-nav-slot--next">
+        {{#next_post in="primary_tag"}}
+            <a class="btn btn--small book__page-nav" href="{{url}}" aria-label="Next page: {{title}}">
+                <span class="book__page-nav-label" aria-hidden="true">Next page</span>
+                <span aria-hidden="true">→</span>
+            </a>
+        {{/next_post}}
     </div>
 </nav>
 {{/contentFor}}

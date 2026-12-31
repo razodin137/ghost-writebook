@@ -102,17 +102,51 @@ body:has(#main.books) #header > .site-header {
 
 #toolbar:has(.book__navbar) {
   padding-block: var(--block-space-half);
+  padding-inline: clamp(var(--space-md), 4vw, var(--space-2xl));
   background-color: var(--color-paper);
   border-block-end: 1px solid var(--color-rule);
   z-index: var(--z-sticky);
 }
 
 .book__navbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-md);
   align-items: center;
-  justify-content: center;
   inline-size: 100%;
   min-width: 0;
+}
+
+.book__navbar .breadcrumbs {
+  justify-self: center;
+}
+
+.book__page-nav-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.book__page-nav-slot--prev {
+  justify-self: start;
+}
+
+.book__page-nav-slot--next {
+  justify-self: end;
+  justify-content: flex-end;
+}
+
+.book__page-nav {
+  gap: 0.4em;
+  padding: 0.35em 0.7em;
+  font-size: var(--font-small-responsive);
+  text-decoration: none;
+}
+
+@media (max-width: 70ch) {
+  .book__page-nav-label {
+    display: none;
+  }
 }
 
 /* Off-canvas menu and dimmer. */

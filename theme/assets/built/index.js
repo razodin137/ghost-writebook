@@ -33,29 +33,79 @@ function nextFrame() {
 /* Reading progress, ported from Writebook (reading_progress_controller.js
  * and reading_tracker_controller.js). Book and leaf ids become the course and
  * lesson slugs; storage stays a cookie so progress survives the same way.
+ * The cookie also carries an approximate percentage for the bookmark tracker.
  */
 
 function getReadingProgress(course) {
   const progress = readCookie(`reading_progress_${course}`)
 
   if (progress) {
-    const [ lesson, lastReadParagraph ] = progress.split("/")
-    return [ lesson, Number.parseInt(lastReadParagraph, 10) || 0 ]
+    const [ lesson, lastReadParagraph, storedPercent ] = progress.split("/")
+    const percent = storedPercent === undefined ? undefined : Number.parseFloat(storedPercent)
+
+    return [
+      lesson,
+      Number.parseInt(lastReadParagraph, 10) || 0,
+      Number.isFinite(percent) ? percent : undefined
+    ]
   }
 
-  return [ undefined, 0 ]
+  return [ undefined, 0, undefined ]
 }
 
-function storeReadingProgress(course, lesson, lastReadParagraphIndex) {
-  setCookie(`reading_progress_${course}`, `${lesson}/${lastReadParagraphIndex}`)
+function storeReadingProgress(course, lesson, lastReadParagraphIndex, percent) {
+  const value = Number.isFinite(percent)
+    ? `${lesson}/${lastReadParagraphIndex}/${Math.round(percent)}`
+    : `${lesson}/${lastReadParagraphIndex}`
+
+  setCookie(`reading_progress_${course}`, value)
 }
 
 function markLastReadCourse({ element, course, selector, className }) {
-  const [ lesson ] = getReadingProgress(course)
+  const [ lesson, paragraphIndex, percent ] = getReadingProgress(course)
   const leafElement = lesson && element.querySelector(selector(lesson))
 
-  if (leafElement) {
-    leafElement.classList.add(className)
+  if (!leafElement) {
+    return
+  }
+
+  leafElement.classList.add(className)
+
+  if (Number.isFinite(percent)) {
+    setLeafProgress(leafElement, percent)
+  } else if (paragraphIndex > 0) {
+    updateLeafProgressFromPost(leafElement, paragraphIndex)
+  }
+}
+
+function setLeafProgress(leafElement, percent) {
+  const clamped = Math.max(0, Math.min(100, percent))
+  leafElement.style.setProperty("--progress", `${clamped}%`)
+}
+
+async function updateLeafProgressFromPost(leafElement, paragraphIndex) {
+  const url = leafElement.querySelector("a.toc__title")?.getAttribute("href")
+
+  if (!url) {
+    return
+  }
+
+  try {
+    const response = await fetch(url)
+
+    if (!response.ok) {
+      return
+    }
+
+    const html = await response.text()
+    const page = new DOMParser().parseFromString(html, "text/html")
+    const paragraphCount = page.querySelectorAll("main p").length
+
+    if (paragraphCount > 1) {
+      setLeafProgress(leafElement, (paragraphIndex / (paragraphCount - 1)) * 100)
+    }
+  } catch {
+    // Keep the default bookmark position if the post cannot be fetched.
   }
 }
 
@@ -79,11 +129,19 @@ async function observeReadingProgress({ course, lesson }) {
     visibleParagraphs,
     onUpdate: (index) => {
       lastReadParagraphIndex = index
-      storeReadingProgress(course, lesson, lastReadParagraphIndex)
+      storeProgress()
     }
   })
 
-  storeReadingProgress(course, lesson, lastReadParagraphIndex)
+  storeProgress()
+
+  function storeProgress() {
+    storeReadingProgress(course, lesson, lastReadParagraphIndex, progressPercent())
+  }
+
+  function progressPercent() {
+    return paragraphs.length > 1 ? (lastReadParagraphIndex / (paragraphs.length - 1)) * 100 : 0
+  }
 }
 
 function scrollToLastReadParagraph({ paragraphs, course, lesson }) {
