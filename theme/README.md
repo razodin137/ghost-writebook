@@ -14,13 +14,14 @@ Dope's navigation is ported on top of the Writebook shell: logo + burger header,
 
 ## What it does
 
-- **Courses are tags.** Every public tag gets a book page at `/tag/<slug>/` with its feature image (or the drawn empty cover with the title set into it), its description, and a TOC of its posts in publish order.
-- **Homepage is the book shelf.** `/` and `/courses/` render the Writebook turntable over public tags: each book's cover is its tag feature image (or the drawn empty cover), selected large and the rest fanning out in perspective; arrow keys and swipe move between books.
+- **Courses are tags.** Every public tag gets a book page at `/tag/<slug>/` with its feature image, its tag color as a flat cloth cover with the title centered in the middle, or the drawn empty cover with the title set into it, plus its description and a TOC of its posts in publish order.
+- **Homepage is the book shelf.** `/` and `/courses/` render the Writebook turntable over public tags: each book's cover is its tag feature image (or its tag color cloth cover, or the drawn empty cover), selected large and the rest fanning out in perspective; arrow keys and swipe move between books.
 - **Lessons are posts.** A post whose primary tag is the course tag renders as a leaf: back arrow in the site header, running-head breadcrumbs, excerpt and featured image below the title, and the body in the reading measure (`65ch`).
 - **Pages without a featured image** render their title, excerpt and post content directly inside the book TOC card, clipped to the page shape.
 - **Progress is remembered.** `reading_progress_<course-slug>` is a cookie holding `lessonSlug/paragraphIndex/percent`. The TOC marks the last-read leaf with the ochre bookmark ribbon positioned at the approximate reading percentage on its page card; returning to a lesson scrolls back to the last visible paragraph. No account, no server.
 - **Dope navigation.** Every page carries the Dope-style top bar (site logo or title + burger) that opens the off-canvas menu with Ghost navigation, recent posts, recommendations, secondary links, search and social accounts. The footer carries copyright, secondary navigation and the Ghost credit.
 - **The Writebook look.** Newsprint tokens (`colors.css`), Newsreader + Spectral + IBM Plex Mono self-hosted, hairline rules, square corners, and the print-register motion. `assets/css/*` is the source, `assets/built/screen.css` is a plain `@import` bundle; `navigation.css` styles the ported Dope chrome with the same tokens.
+- **Selectable background color.** Ghost Admin → Settings → Design & branding → Theme settings → Background color sets the light-mode page background (default `#F7F3EB`, the Newsprint paper); dark mode keeps the night edition.
 
 ## Install
 

@@ -3,6 +3,7 @@ import { initTocView } from "./toc_view.js"
 import { initPageNav } from "./page_nav.js"
 import { initBookReadingTime } from "./book_reading_time.js"
 import { initOffCanvas } from "./off_canvas.js"
+import { initLazyApps } from "./lazy_apps.js"
 import { markLastReadCourse } from "./reading_progress.js"
 import { observeReadingProgress } from "./reading_tracker.js"
 
@@ -38,4 +39,5 @@ initTocView()
 initPageNav()
 initBookReadingTime()
 initOffCanvas()
+initLazyApps()
 setupReadingProgress()

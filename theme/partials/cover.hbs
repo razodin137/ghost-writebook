@@ -12,8 +12,17 @@
     >
 </figure>
 {{else}}
-<span class="book__cover-wrapper">
-    <img class="book__cover margin-block-none center" src="{{asset "images/empty-cover.png"}}" alt="Book cover">
-    <span class="book__title overflow-line-clamp pad txt-align-start txt-tight-lines" style="--lines: 6" aria-hidden="true">{{name}}</span>
+<span class="book__cover-wrapper{{#if accent_color}} book__cover-wrapper--color{{/if}}"{{#if accent_color}} style="--book-color: {{accent_color}}"{{/if}}>
+    {{#if accent_color}}
+        <span class="book__cover book__cover--color" aria-hidden="true">
+            <span class="book__title overflow-line-clamp txt-tight-lines" style="--lines: 6">{{name}}</span>
+            {{#if description}}
+                <span class="book__subtitle overflow-line-clamp txt-tight-lines" style="--lines: 3">{{description}}</span>
+            {{/if}}
+        </span>
+    {{else}}
+        <img class="book__cover margin-block-none center" src="{{asset "images/empty-cover.png"}}" alt="Book cover">
+        <span class="book__title overflow-line-clamp pad txt-align-start txt-tight-lines" style="--lines: 6" aria-hidden="true">{{name}}</span>
+    {{/if}}
 </span>
 {{/if}}

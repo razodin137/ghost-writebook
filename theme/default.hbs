@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}">
+<html lang="{{@site.locale}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,15 @@
         {{/get}}
     {{/is}}
     <link rel="stylesheet" href="{{asset "built/screen.css"}}">
-    {{ghost_head}}
+    {{!-- Theme setting: light-mode background; the night edition keeps its own paper. --}}
+    <style>
+        @media (prefers-color-scheme: light) {
+            :root {
+                --color-paper: {{@custom.background_color}};
+            }
+        }
+    </style>
+    {{ghost_head exclude="portal,search"}}
 </head>
 <body class="theme--{{@site.theme}}">
     <header id="header">

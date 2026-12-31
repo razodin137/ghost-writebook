@@ -1,5 +1,17 @@
 /* Dope navigation ported onto the Writebook shell: top bar, off-canvas menu,
  * and footer. Colours, type and spacing resolve through colors.css. */
+.lazy-app-error {
+  background-color: var(--color-ink);
+  border-radius: var(--radius-card);
+  bottom: var(--space-lg);
+  color: var(--color-ink-reversed);
+  left: 50%;
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+}
 .site-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

@@ -66,6 +66,11 @@
                 "default": "read this book",
                 "description": "Text after \"3 minutes to\", e.g. read this book, complete this course",
                 "visibility": "show_reading_time:true"
+            },
+            "background_color": {
+                "type": "color",
+                "default": "#F7F3EB",
+                "description": "Light-mode page background color. Default: #F7F3EB"
             }
         }
     }
