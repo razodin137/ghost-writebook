@@ -1,0 +1,47 @@
+{{!< default}}
+{{#contentFor "layout"}}book-page{{/contentFor}}
+
+{{#post}}
+{{#contentFor "main"}}
+<div class="authors-page">
+    <header class="authors-page__header">
+        <p class="authors-page__eyebrow txt-caps txt-small--responsive txt-subtle">{{t "Contributors"}}</p>
+        <h1 class="book__title txt-x-large--responsive txt-tight-lines">{{#if title}}{{title}}{{else}}{{t "Authors"}}{{/if}}</h1>
+    </header>
+
+    {{#get "authors" limit="100" include="count.posts"}}
+        {{#if authors}}
+            <div class="authors-grid">
+                {{#foreach authors}}
+                    {{#if @first}}
+                        {{#if @last}}
+                            <script>window.location.replace("{{url}}");</script>
+                        {{/if}}
+                    {{/if}}
+                    <article class="author-card">
+                        {{#if profile_image}}
+                            <img class="author-card__avatar" src="{{img_url profile_image size="s" format="webp"}}" alt="{{name}}">
+                        {{else}}
+                            <span class="author-card__avatar author-card__avatar--fallback" aria-hidden="true">{{> "icons/avatar"}}</span>
+                        {{/if}}
+                        <h2 class="author-card__name"><a href="{{url}}">{{name}}</a></h2>
+                        {{#if bio}}
+                            <p class="author-card__bio">{{bio}}</p>
+                        {{/if}}
+                        {{#if location}}
+                            <p class="author-card__meta">{{location}}</p>
+                        {{/if}}
+                        {{#if count.posts}}
+                            <p class="author-card__meta">{{count.posts}} {{t "posts"}}</p>
+                        {{/if}}
+                        <a class="author-card__link" href="{{url}}">{{t "View posts"}} <span aria-hidden="true">→</span></a>
+                    </article>
+                {{/foreach}}
+            </div>
+        {{else}}
+            <p class="txt-subtle">{{t "No authors found."}}</p>
+        {{/if}}
+    {{/get}}
+</div>
+{{/contentFor}}
+{{/post}}

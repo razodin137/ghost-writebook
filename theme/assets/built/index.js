@@ -1084,8 +1084,20 @@ function initLazyApps() {
 }
 
 /* index.js */
+const WHITESPACE = /\s+/
+
 function readData(element, name) {
   return element.dataset[name] ?? ""
+}
+
+function setupAuthorFirstNames() {
+  document.querySelectorAll("[data-author-first-name]").forEach((element) => {
+    const firstName = element.dataset.authorFirstName.trim().split(WHITESPACE)[0]
+
+    if (firstName) {
+      element.textContent = firstName
+    }
+  })
 }
 
 function setupReadingProgress() {
@@ -1118,4 +1130,5 @@ initPageNav()
 initBookReadingTime()
 initOffCanvas()
 initLazyApps()
+setupAuthorFirstNames()
 setupReadingProgress()

@@ -26,6 +26,7 @@ body:has(#main.book-page) #main {
 
 .book {
   --cover-height: auto;
+  --cover-grow: clamp(2rem, 4dvw, 4rem);
   --space: clamp(2ch, 8%, 5ch);
 
   container-type: unset;
@@ -44,11 +45,14 @@ body:has(#main.book-page) #main {
 }
 
 .book__aside {
+  /* Anchor the cover's top-right corner and grow it down and to the left. */
+  inline-size: calc(100% + var(--cover-grow));
   margin-block: 0;
+  margin-inline: calc(var(--cover-grow) * -1) 0;
 
   @media (max-width: 70ch) {
-    margin-inline: auto;
-    max-inline-size: 9rem;
+    inline-size: 100%;
+    margin-inline: 0;
   }
 }
 

@@ -1,0 +1,11 @@
+<p class="post__meta">
+    {{#if @custom.show_published_dates}}
+        <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
+    {{/if}}
+    {{#if @custom.show_reading_time}}
+        {{#if @custom.show_published_dates}}
+            <span aria-hidden="true">·</span>
+        {{/if}}
+        <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
+    {{/if}}
+</p>

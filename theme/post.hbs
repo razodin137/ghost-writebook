@@ -33,23 +33,31 @@
 <div class="page--page" data-reading-progress-course="{{primary_tag.slug}}">
     <article class="post">
         {{#if @custom.show_published_dates}}
-            <p class="post__meta">
-                <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
-                {{#if @custom.show_reading_time}}
-                    <span aria-hidden="true">·</span>
-                    <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
-                {{/if}}
-            </p>
+            {{> "post-meta"}}
         {{else}}
             {{#if @custom.show_reading_time}}
-                <p class="post__meta">
-                    <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
-                </p>
+                {{> "post-meta"}}
             {{/if}}
         {{/if}}
         <h1 class="book__title txt-xx-large txt-align-start margin-block-end">{{title}}</h1>
         {{#if custom_excerpt}}
             <p class="post__excerpt">{{custom_excerpt}}</p>
+        {{/if}}
+        {{#if @custom.show_authors}}
+            {{#foreach authors}}
+                {{#if @first}}
+                    <p class="post__byline">
+                        <a href="{{url}}">
+                            {{#if profile_image}}
+                                <img class="post__byline-avatar" src="{{img_url profile_image size="xs" format="webp"}}" alt="">
+                            {{else}}
+                                <span class="post__byline-avatar post__byline-avatar--fallback" aria-hidden="true">{{> "icons/avatar"}}</span>
+                            {{/if}}
+                            <span class="post__byline-name" data-author-first-name="{{name}}">{{name}}</span>
+                        </a>
+                    </p>
+                {{/if}}
+            {{/foreach}}
         {{/if}}
         {{#if feature_image}}
             <figure class="post__feature-image">
@@ -69,6 +77,18 @@
             </figure>
         {{/if}}
         {{content}}
+        {{#if @custom.show_authors}}
+            {{#if authors}}
+                <section class="post__written-by" aria-label="{{t "Written by"}}">
+                    <p class="post__written-by-label txt-caps txt-small--responsive txt-subtle">{{t "Written by"}}</p>
+                    <div class="post__written-by-authors">
+                        {{#foreach authors}}
+                            <a href="{{url}}">{{name}}</a>
+                        {{/foreach}}
+                    </div>
+                </section>
+            {{/if}}
+        {{/if}}
         {{#if @custom.show_comments}}
             {{#if comments}}
                 <section class="post__comments" aria-label="Comments">
