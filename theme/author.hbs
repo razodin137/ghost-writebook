@@ -2,120 +2,16 @@
 {{#contentFor "layout"}}book-page{{/contentFor}}
 
 {{#contentFor "main"}}
-{{#author}}
-<div class="book author-book" data-reading-progress-course="author-{{slug}}">
-    <aside class="book__aside txt-align-center">
-        <div class="book__sidebar">
-            {{#if profile_image}}
-                <figure class="book__cover-figure margin-none">
-                    <img class="book__cover" src="{{img_url profile_image size="l" format="webp"}}" alt="{{name}}">
-                </figure>
-            {{else}}
-                <div class="author-page__plate">
-                    <span class="author-page__plate-name">{{name}}</span>
-                    {{#if location}}
-                        <span class="author-page__plate-location">{{location}}</span>
-                    {{/if}}
-                </div>
-            {{/if}}
-        </div>
-    </aside>
-
-    <div class="arrangement__container toc__container full-width txt-align-center" data-toc-view-id="author-{{slug}}">
-        <header class="book__header">
-            <h1 class="flex flex-column txt-tight-lines txt-align-start">
-                <strong class="book__title txt-x-large--responsive">{{name}}</strong>
-            </h1>
-            {{#if location}}
-                <p class="book__meta author-book__location">{{location}}</p>
-            {{/if}}
-            {{#if bio}}
-                <p class="book__blurb txt-large--responsive txt-normal txt-align-start">{{bio}}</p>
-            {{/if}}
-            <div class="author-book__social">
-                <div class="author-book__social-links">
-                    {{#social_accounts this}}
-                        <a href="{{href}}" target="_blank" rel="noopener" aria-label="{{name}}">
-                            {{#> (concat "icons/" type)}}
-                                <span>{{name}}</span>
-                            {{/undefined}}
-                        </a>
-                    {{/social_accounts}}
-                </div>
-            </div>
-            <div class="book__meta-row">
-                <p class="book__meta" data-book-reading-time data-book-reading-time-suffix="read this collection"></p>
-                <div class="book__toolbar" role="group" aria-label="Page view">
-                    <label class="book__view-toggle">
-                        <input type="radio" name="view" id="toc-list" value="list" data-toc-view-type="list">
-                        <span class="for-screen-reader">List view</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
-                    </label>
-
-                    <label class="book__view-toggle">
-                        <input type="radio" name="view" id="toc-grid" value="grid" data-toc-view-type="grid" checked="checked">
-                        <span class="for-screen-reader">Page view</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
-                    </label>
-                </div>
-            </div>
-        </header>
-
-        <menu class="toc margin-none" tabindex="0" data-arrangement-target="container">
-            {{#get "posts" filter="authors:{{slug}}" order="published_at asc" limit="100"}}{{#foreach posts}}
-                <li class="toc__leaf arrangement__item toc__leaf--page{{#if feature_image}} toc__leaf--picture{{else}} toc__leaf--text{{/if}}" id="leaf_{{slug}}" data-reading-time="{{reading_time minute="1" minutes="%"}}">
-                    <span class="toc__thumbnail">
-                        <a href="{{url}}" class="toc__link" aria-hidden="true"></a>
-                        {{#if feature_image}}
-                            <img
-                                srcset="{{img_url feature_image size="s" format="webp"}} 320w,
-                                        {{img_url feature_image size="m" format="webp"}} 600w,
-                                        {{img_url feature_image size="l" format="webp"}} 960w"
-                                sizes="(min-width: 70ch) 12rem, 30vw"
-                                src="{{img_url feature_image size="m" format="webp"}}"
-                                alt=""
-                                loading="lazy"
-                            >
-                        {{else}}
-                            <div class="toc__page-content">
-                                <h1 class="toc__page-title">{{title}}</h1>
-                                {{#if custom_excerpt}}
-                                    <p class="toc__page-excerpt">{{custom_excerpt}}</p>
-                                {{/if}}
-                                {{content}}
-                            </div>
-                        {{/if}}
-                        {{#unless access}}
-                            <span class="toc__lock">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 4a1.5 1.5 0 0 1 .75 2.8V18a.75.75 0 0 1-1.5 0v-1.2A1.5 1.5 0 0 1 12 14Z" fill="currentColor"/></svg>
-                                <span class="for-screen-reader">Locked</span>
-                            </span>
-                        {{/unless}}
-                        <span class="toc__bookmark" aria-hidden="true">
-                            <svg viewBox="0 0 64 64" width="64px" height="64px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path d="m17.01 54.01v-42.98c0-1.65685 1.34315-3 3-3h24c1.65685 0 3 1.34315 3 3v42.98c0 1.10457-.895431 2-2 2-.34994 0-.693756-.0918173-.997105-.266281l-11.5039-6.61564c-.308638-.17748-.688362-.17748-.997 0l-11.5046 6.6153c-.957413.550849-2.1801.221264-2.73095-.736149-.174564-.303405-.266442-.647312-.266451-.997351z" fill-rule="evenodd" fill="var(--color-marker)" />
-                            </svg>
-                        </span>
-                    </span>
-                    <a href="{{url}}" class="toc__title min-width"><span class="overflow-ellipsis">{{title}}</span></a>
-                    {{#if @custom.show_published_dates}}
-                        <p class="toc__meta">
-                            <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
-                            {{#if @custom.show_reading_time}}
-                                <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
-                            {{/if}}
-                        </p>
-                    {{else}}
-                        {{#if @custom.show_reading_time}}
-                            <p class="toc__meta">
-                                <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
-                            </p>
-                        {{/if}}
-                    {{/if}}
-                </li>
-            {{/foreach}}{{/get}}
-        </menu>
+{{#match @custom.author_page_layout "=" "Standard view"}}
+    <div class="author-page">
+        {{#author}}
+            {{> "author-standard"}}
+        {{/author}}
+        {{> "author-standard-posts"}}
     </div>
-</div>
-{{/author}}
+{{else}}
+    {{#author}}
+        {{> "author-book"}}
+    {{/author}}
+{{/match}}
 {{/contentFor}}

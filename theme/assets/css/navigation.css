@@ -175,9 +175,9 @@ body:has(#main.books) #header > .site-header {
 
 /* Tag, author, authors and page views get the same running-head hairline as
  * the post breadcrumb bar. Posts keep theirs on #toolbar. */
-body:has(#main.book-page > :is(.book, .authors-page, .page--page)):not(
-    :has(#toolbar .book__navbar)
-  )
+body:has(
+    #main.book-page > :is(.book, .author-page, .authors-page, .page--page)
+  ):not(:has(#toolbar .book__navbar))
   #header
   > .site-header {
   border-block-end: 1px solid var(--color-rule);

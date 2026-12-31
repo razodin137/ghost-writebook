@@ -1,7 +1,11 @@
-<aside class="gh-post-upgrade-cta post-upgrade-cta">
+<aside class="gh-post-upgrade-cta post-upgrade-cta{{#if html}} post-upgrade-cta--preview{{else}} post-upgrade-cta--locked{{/if}}">
     <div class="gh-post-upgrade-cta-content">
-        <h2>{{t "This area is for subscribers only."}}</h2>
-        <h5 class="post-upgrade-cta__subheading">{{t "To see the rest?"}}</h5>
+        {{#match visibility "=" "members"}}
+            <h2>{{#if html}}{{t "This area is for members only."}}{{else}}{{#is "page"}}{{t "This page is for members only."}}{{else}}{{t "This post is for members only."}}{{/is}}{{/if}}</h2>
+        {{else}}
+            <h2>{{#if html}}{{t "This area is for paid members only."}}{{else}}{{#is "page"}}{{t "This page is for paid members only."}}{{else}}{{t "This post is for paid members only."}}{{/is}}{{/if}}</h2>
+        {{/match}}
+        <h5 class="post-upgrade-cta__subheading">{{#if html}}{{t "To see the rest?"}}{{else}}{{#is "page"}}{{t "To read this page?"}}{{else}}{{t "To read this post?"}}{{/is}}{{/if}}</h5>
         {{#if @member}}
             <a class="gh-btn" data-portal="account/plans" href="#/portal/account/plans">{{t "Upgrade your account"}}</a>
         {{else}}

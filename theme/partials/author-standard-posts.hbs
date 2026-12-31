@@ -1,0 +1,27 @@
+<section class="author-page__posts" aria-label="{{t "Posts by this author"}}">
+    {{#foreach posts}}
+        <article class="author-post">
+            <h2 class="author-post__title"><a href="{{url}}">{{title}}</a></h2>
+            {{#if custom_excerpt}}
+                <p class="author-post__excerpt">{{custom_excerpt}}</p>
+            {{/if}}
+            {{#if @custom.show_published_dates}}
+                <p class="author-post__meta">
+                    <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
+                    {{#if @custom.show_reading_time}}
+                        <span aria-hidden="true">·</span>
+                        <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
+                    {{/if}}
+                </p>
+            {{else}}
+                {{#if @custom.show_reading_time}}
+                    <p class="author-post__meta">
+                        <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
+                    </p>
+                {{/if}}
+            {{/if}}
+        </article>
+    {{/foreach}}
+</section>
+
+{{pagination}}

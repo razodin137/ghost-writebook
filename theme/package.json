@@ -51,6 +51,15 @@
                 ],
                 "default": "Logo and title"
             },
+            "author_page_layout": {
+                "type": "select",
+                "options": [
+                    "Book view",
+                    "Standard view"
+                ],
+                "default": "Book view",
+                "description": "Layout for author archive pages"
+            },
             "show_published_dates": {
                 "type": "boolean",
                 "default": true,
