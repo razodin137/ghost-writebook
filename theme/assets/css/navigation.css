@@ -341,6 +341,10 @@ body:has(#main.books) #header > .site-header {
   font-size: 0.8em;
 }
 
+.widget-recent .post-meta:empty {
+  display: none;
+}
+
 .widget-recent .post-title {
   margin: 0;
   font-family: var(--font-body);

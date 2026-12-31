@@ -133,6 +133,25 @@
   }
 }
 
+.toc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-muted);
+  text-align: start;
+}
+
+.toc__container:where(:has(#toc-list:checked)) .toc__meta {
+  flex-shrink: 0;
+  margin-block-start: 0;
+}
+
 .toc__container:where(:has(#toc-list:checked)) .toc__title {
   flex-direction: row;
   flex-grow: 1;

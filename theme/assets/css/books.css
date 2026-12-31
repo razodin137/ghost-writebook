@@ -127,6 +127,20 @@ body:has(#main.book-page) #main {
   font-weight: 600;
 }
 
+.book__meta {
+  margin-block: var(--space-xs) 0;
+  font-family: var(--font-body);
+  font-size: var(--font-small-responsive);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-muted);
+  text-align: start;
+}
+
+.book__meta:empty {
+  display: none;
+}
+
 .toc__container .book__title {
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -221,14 +235,19 @@ body:has(#main.book-page) #main {
 }
 
 /* The book's title page: display face, hairline rule beneath the block. */
-.toc__container > h1 {
+.book__header {
   border-block-end: 1px solid var(--color-rule);
+  margin-block-end: var(--block-space);
   padding-block-end: var(--space-lg);
+}
 
-  > .txt-large--responsive {
-    color: var(--color-muted);
-    font-family: var(--font-body);
-  }
+.book__header > h1 {
+  margin: 0;
+}
+
+.book__header > h1 > .txt-large--responsive {
+  color: var(--color-muted);
+  font-family: var(--font-body);
 }
 
 .book__toolbar {

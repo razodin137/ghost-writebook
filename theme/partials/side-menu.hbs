@@ -17,9 +17,11 @@
                                     <a class="post-title-link" href="{{url}}">{{title}}</a>
                                 </h5>
                                 <div class="post-meta">
-                                    <span class="post-meta-item post-meta-date">
-                                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="DD MMM YYYY"}}</time>
-                                    </span>
+                                    {{#if @custom.show_published_dates}}
+                                        <span class="post-meta-item post-meta-date">
+                                            <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="DD MMM YYYY"}}</time>
+                                        </span>
+                                    {{/if}}
                                     {{#if featured}}
                                         <span class="post-meta-featured">{{> "icons/star"}}</span>
                                     {{/if}}

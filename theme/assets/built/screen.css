@@ -1,17 +1,17 @@
 /* Built stylesheet: plain CSS, no build step. Fonts, covers and icons sit
    next to this file under assets/built/ so url() paths resolve as written. */
-@import "../css/colors.css?v=23";
-@import "../css/base.css?v=23";
-@import "../css/text.css?v=23";
-@import "../css/buttons.css?v=23";
-@import "../css/utilities.css?v=23";
-@import "../css/layout.css?v=23";
-@import "../css/books.css?v=23";
-@import "../css/library.css?v=23";
-@import "../css/toc.css?v=23";
-@import "../css/breadcrumbs.css?v=23";
-@import "../css/product.css?v=23";
-@import "../css/navigation.css?v=23";
-@import "fonts.css?v=23";
-@import "../css/theme.css?v=23";
-@import "../css/print.css?v=23";
+@import "../css/colors.css?v=29";
+@import "../css/base.css?v=29";
+@import "../css/text.css?v=29";
+@import "../css/buttons.css?v=29";
+@import "../css/utilities.css?v=29";
+@import "../css/layout.css?v=29";
+@import "../css/books.css?v=29";
+@import "../css/library.css?v=29";
+@import "../css/toc.css?v=29";
+@import "../css/breadcrumbs.css?v=29";
+@import "../css/product.css?v=29";
+@import "../css/navigation.css?v=29";
+@import "fonts.css?v=29";
+@import "../css/theme.css?v=29";
+@import "../css/print.css?v=29";

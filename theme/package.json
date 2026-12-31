@@ -30,6 +30,16 @@
                     "Title"
                 ],
                 "default": "Logo and title"
+            },
+            "show_published_dates": {
+                "type": "boolean",
+                "default": true,
+                "description": "Show post dates"
+            },
+            "show_reading_time": {
+                "type": "boolean",
+                "default": true,
+                "description": "Show reading time on posts and book pages"
             }
         }
     }

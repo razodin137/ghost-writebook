@@ -70,6 +70,20 @@ body:has(#main.books) #main {
   text-align: start;
 }
 
+.page--page .post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: baseline;
+  justify-content: center;
+  margin-block-end: var(--space-sm);
+  font-size: var(--font-small-responsive);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-muted);
+  text-align: center;
+}
+
 .page--page .post h1 {
   text-align: start;
 }
