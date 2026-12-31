@@ -40,6 +40,31 @@
   }
 }
 
+.toc__lock {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-base) + 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-always-white);
+  background-color: oklch(var(--lch-always-black) / 0.55);
+  pointer-events: none;
+}
+
+.toc__lock svg {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.toc__container:where(:has(#toc-list:checked)) .toc__lock {
+  position: static;
+  display: inline-flex;
+  order: 1;
+  color: var(--color-muted);
+  background-color: transparent;
+}
+
 .toc__bookmark {
   --icon-size: 1.4em;
 
@@ -76,6 +101,11 @@
     flex-shrink: 0;
     inline-size: var(--icon-size);
   }
+}
+
+.toc__container:where(:has(#toc-list:checked)) .toc__lock svg {
+  inline-size: 0.95em;
+  block-size: 0.95em;
 }
 
 .toc__container {
@@ -354,7 +384,7 @@
   .toc__container:where(:has(#toc-list:checked)) & {
     display: contents;
 
-    > :not(.toc__bookmark) {
+    > :not(.toc__bookmark):not(.toc__lock) {
       display: none;
     }
   }
