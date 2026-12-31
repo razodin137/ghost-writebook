@@ -1,7 +1,12 @@
-/* Whole-book locks for tag pages and the posts inside them.
- * Ghost has no native tag access, so this theme setting maps tag slugs to
- * members, paid, or named tiers. It gates what the theme shows; use Ghost's
- * native post visibility when content must be protected server-side.
+/* Whole-book locks for tag pages, shelf cards, and the posts inside them.
+ *
+ * Book locks are configured in Ghost Admin → Design → Theme settings →
+ * Locked books, mapping public tag slugs to access:
+ *   architecture=members; design=paid; travel=tiers:Tier One|Tier Two
+ *
+ * Ghost has no native tag access, so this theme setting gates what the theme
+ * shows; use Ghost's native post visibility when content must be protected
+ * server-side.
  */
 
 const ACTIVE_SUBSCRIPTION_STATUSES = new Set([ "active", "trialing", "comped", "gift" ])
@@ -267,18 +272,62 @@ function appendLockIcon(container) {
   container.append(lock)
 }
 
-function applyShelfLock(figure) {
+let shelfPortalBound = false
+
+function openPortal(action) {
+  const anchor = document.createElement("a")
+
+  anchor.href = action === "account/plans" ? "#/portal/account/plans" : "#/portal/signup"
+  anchor.dataset.portal = action === "account/plans" ? "account/plans" : "signup"
+  anchor.hidden = true
+  anchor.setAttribute("aria-hidden", "true")
+  document.body.append(anchor)
+  anchor.click()
+  window.setTimeout(() => anchor.remove(), 15000)
+}
+
+function bindShelfPortal() {
+  if (shelfPortalBound) {
+    return
+  }
+
+  shelfPortalBound = true
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null
+      const book = target ? target.closest(".library__book[data-book-locked='true']") : null
+
+      if (!book) {
+        return
+      }
+
+      event.preventDefault()
+      event.stopPropagation()
+      event.stopImmediatePropagation()
+      openPortal(book.dataset.bookPortalAction || "signup")
+    },
+    true
+  )
+}
+
+function applyShelfLock(figure, member) {
   if (figure.dataset.bookLocked === "true") {
     return
   }
 
   figure.dataset.bookLocked = "true"
+  figure.dataset.bookPortalAction = member ? "account/plans" : "signup"
+  figure
+    .querySelectorAll(".shelf__face--front, .shelf__face--back")
+    .forEach((face) => appendLockOverlay(face))
   const caption = figure.querySelector("h2")
   const badge = document.createElement("span")
 
   badge.className = "book-lock-badge"
   badge.innerHTML = `${LOCK_ICON}<span>Locked</span>`
   ;(caption || figure).append(badge)
+  bindShelfPortal()
 }
 
 function applyTocLeafLock(leaf) {
@@ -286,8 +335,22 @@ function applyTocLeafLock(leaf) {
   appendLockIcon(leaf.querySelector(".toc__thumbnail"))
 }
 
+function appendLockOverlay(container) {
+  if (!container || container.querySelector(".book-lock-overlay")) {
+    return
+  }
+
+  const overlay = document.createElement("span")
+
+  overlay.className = "book-lock-overlay"
+  overlay.setAttribute("aria-hidden", "true")
+  overlay.innerHTML = LOCK_ICON
+  container.append(overlay)
+}
+
 function lockBookPage(book, lock, member) {
   book.querySelectorAll(".toc, .book__meta-row").forEach((element) => element.remove())
+  appendLockOverlay(book.querySelector(".book__sidebar"))
   book.dataset.bookLocked = "true"
   book.insertAdjacentElement("afterend", createLockCta(lock, member, "book"))
 }
@@ -304,11 +367,32 @@ function lockPostPage(page, lock, member) {
   content.insertAdjacentElement("afterend", createLockCta(lock, member, "post"))
 }
 
-function targetSlugs(target) {
-  const slugs = new Set()
+function parseTargetTags(target) {
+  const tags = []
 
-  if (target.dataset.bookSlug) {
-    slugs.add(normalizeBookValue(target.dataset.bookSlug))
+  if (target.dataset.bookTags) {
+    target.dataset.bookTags.split("||").forEach((part) => {
+      const separator = part.indexOf("::")
+
+      if (separator === -1) {
+        const slug = normalizeBookValue(part)
+
+        if (slug) {
+          tags.push({ slug, name: "" })
+        }
+
+        return
+      }
+
+      tags.push({
+        slug: normalizeBookValue(part.slice(0, separator)),
+        name: part.slice(separator + 2).trim()
+      })
+    })
+  }
+
+  if (tags.length === 0 && target.dataset.bookSlug) {
+    tags.push({ slug: normalizeBookValue(target.dataset.bookSlug), name: "" })
   }
 
   if (target.dataset.bookSlugs) {
@@ -316,21 +400,21 @@ function targetSlugs(target) {
       const normalized = normalizeBookValue(slug)
 
       if (normalized) {
-        slugs.add(normalized)
+        tags.push({ slug: normalized, name: "" })
       }
     })
   }
 
-  return slugs
+  return tags
 }
 
-function deniedLockForTarget(target, locks, member, seen) {
-  let denied = null
+function deniedLockForTarget(target, explicitLocks, member, seen) {
+  const tags = parseTargetTags(target)
 
-  for (const slug of targetSlugs(target)) {
-    const lock = locks.get(slug)
+  for (const tag of tags) {
+    const lock = explicitLocks.get(tag.slug)
 
-    if (lock && !denied) {
+    if (lock) {
       let allowed = seen.get(lock)
 
       if (allowed === undefined) {
@@ -339,19 +423,25 @@ function deniedLockForTarget(target, locks, member, seen) {
       }
 
       if (!allowed) {
-        denied = lock
+        return lock
       }
     }
   }
 
-  return denied
+  return null
 }
 
-function markLockedTargets(locks, member) {
+function hasAnyLock(targets, explicitLocks) {
+  return targets.some((target) => {
+    return parseTargetTags(target).some((tag) => explicitLocks.has(tag.slug))
+  })
+}
+
+function markLockedTargets(targets, explicitLocks, member) {
   const seen = new Map()
 
-  document.querySelectorAll("[data-book-slug], [data-book-slugs]").forEach((target) => {
-    const lock = deniedLockForTarget(target, locks, member, seen)
+  targets.forEach((target) => {
+    const lock = deniedLockForTarget(target, explicitLocks, member, seen)
 
     if (!lock) {
       return
@@ -373,20 +463,23 @@ function markLockedTargets(locks, member) {
     }
 
     if (target.classList.contains("library__book")) {
-      applyShelfLock(target)
+      applyShelfLock(target, member)
     }
   })
 }
 
 export async function initBookLocks() {
-  const locks = parseBookLocks(document.documentElement.dataset.bookLocks)
+  const explicitLocks = parseBookLocks(document.documentElement.dataset.bookLocks)
+  const targets = [
+    ...document.querySelectorAll("[data-book-tags], [data-book-slug], [data-book-slugs]")
+  ]
 
-  if (locks.size === 0) {
+  if (!hasAnyLock(targets, explicitLocks)) {
     return
   }
 
   const member = await fetchCurrentMember()
-  markLockedTargets(locks, member)
+  markLockedTargets(targets, explicitLocks, member)
 }
 
 initBookLocks()

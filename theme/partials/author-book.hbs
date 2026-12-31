@@ -58,7 +58,7 @@
 
         <menu class="toc margin-none" tabindex="0" data-arrangement-target="container">
             {{#get "posts" filter="authors:{{slug}}" order="published_at asc" limit="100" include="tags"}}{{#foreach posts}}
-                <li class="toc__leaf arrangement__item toc__leaf--page{{#if feature_image}} toc__leaf--picture{{else}} toc__leaf--text{{/if}}" id="leaf_{{slug}}" data-reading-time="{{reading_time minute="1" minutes="%"}}" data-book-slugs="{{#foreach tags}}{{slug}}{{#unless @last}},{{/unless}}{{/foreach}}">
+                <li class="toc__leaf arrangement__item toc__leaf--page{{#if feature_image}} toc__leaf--picture{{else}} toc__leaf--text{{/if}}" id="leaf_{{slug}}" data-reading-time="{{reading_time minute="1" minutes="%"}}" data-book-tags="{{#foreach tags}}{{slug}}::{{name}}{{#unless @last}}||{{/unless}}{{/foreach}}">
                     <span class="toc__thumbnail">
                         <a href="{{url}}" class="toc__link" aria-hidden="true"></a>
                         {{#if feature_image}}

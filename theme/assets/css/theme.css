@@ -54,6 +54,7 @@ body:has(#main.books) #main {
 
 .book__sidebar {
   max-inline-size: 100%;
+  position: relative;
 }
 
 /* Keep the empty cover from stretching into the title column. */

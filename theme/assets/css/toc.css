@@ -57,6 +57,29 @@
   block-size: 2.5rem;
 }
 
+/* Whole-book translucent lock plate, shared by shelf and tag covers. */
+.book-lock-overlay {
+  align-items: center;
+  background-color: oklch(var(--lch-always-black) / 0.55);
+  border-radius: inherit;
+  color: var(--color-always-white);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  z-index: calc(var(--z-base) + 1);
+}
+
+.book-lock-overlay svg {
+  block-size: 2.5rem;
+  inline-size: 2.5rem;
+}
+
+.book__sidebar > .book-lock-overlay {
+  border-radius: var(--radius-plate);
+}
+
 .toc__container:where(:has(#toc-list:checked)) .toc__lock {
   position: static;
   display: inline-flex;
