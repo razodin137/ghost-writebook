@@ -39,7 +39,10 @@
         {{{block "main"}}}
     </main>
 
-    {{> "subscribe-cta"}}
+    {{#is "post"}}
+    {{else}}
+        {{> "subscribe-cta"}}
+    {{/is}}
 
     <footer id="footer">
         {{{block "footer"}}}
