@@ -507,11 +507,14 @@ body:has(#main.books) #header > .site-header {
   }
 
   .gh-foot-menu .nav {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: var(--space-xs) var(--space-sm);
+    justify-items: center;
   }
 
   .gh-foot-menu .nav li + li {
-    margin-block-start: 0.25rem;
+    margin-block-start: 0;
   }
 
   .gh-foot-menu .nav li + li::before {
