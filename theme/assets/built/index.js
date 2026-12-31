@@ -156,6 +156,15 @@ class LibraryShelf {
 
     const observer = new ResizeObserver(() => this.#scheduleRender())
     observer.observe(this.element)
+    this.#focus()
+
+    window.addEventListener("pageshow", () => this.#focus())
+  }
+
+  #focus() {
+    if (document.activeElement === document.body) {
+      this.element.focus({ preventScroll: true })
+    }
   }
 
   #bind() {
@@ -261,7 +270,7 @@ class LibraryShelf {
     this.#render()
 
     if (focus) {
-      this.books[this.#index]?.querySelector("a")?.focus({ preventScroll: true })
+      this.element.focus({ preventScroll: true })
     }
   }
 

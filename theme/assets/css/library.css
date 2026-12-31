@@ -238,6 +238,11 @@ body:has(#main.books) #main {
   touch-action: pan-y;
 }
 
+.library:focus,
+.library:focus-visible {
+  outline: none;
+}
+
 .library--shelf.library--ready .shelf {
   block-size: calc(var(--shelf-height) * 2.9);
   display: block;

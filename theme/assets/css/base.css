@@ -3,8 +3,15 @@
  * Base sheet: the reading voice. Colour, type, space and motion names all come
  * from colors.css — nothing here declares a literal colour or font stack.
  */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
+  margin: 0;
   /* Interaction registers. Hover is a crisper rule, not a glow. */
   --hover-color: var(--color-ink);
   --hover-size: 0.1rem;

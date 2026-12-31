@@ -20,7 +20,7 @@
 }
 
 /* The book page runs as wide as the index: plate column + catalogue column. */
-body:has(#main.book) #main {
+body:has(#main.book-page) #main {
   inline-size: min(110ch, 100%);
 }
 
