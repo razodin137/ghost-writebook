@@ -33,11 +33,22 @@ body:has(#main.book-page) #main {
   display: grid;
   grid-template-columns: minmax(20%, 18dvw) 1fr;
   inline-size: 100%;
+  padding-block-start: var(--block-space);
   padding-inline: var(--space);
 
   @media (max-width: 70ch) {
     grid-template-columns: 1fr;
     padding-inline: var(--inline-space);
+    row-gap: var(--space-lg);
+  }
+}
+
+.book__aside {
+  margin-block: 0;
+
+  @media (max-width: 70ch) {
+    margin-inline: auto;
+    max-inline-size: 9rem;
   }
 }
 
@@ -234,26 +245,90 @@ body:has(#main.book-page) #main {
   object-position: center;
 }
 
-/* The book's title page: display face, hairline rule beneath the block. */
+/* The book's title page: title, blurb and view controls above one hairline. */
 .book__header {
   border-block-end: 1px solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
   margin-block-end: var(--block-space);
-  padding-block-end: var(--space-lg);
+  padding-block-end: var(--space-sm);
 }
 
 .book__header > h1 {
   margin: 0;
 }
 
-.book__header > h1 > .txt-large--responsive {
-  color: var(--color-muted);
-  font-family: var(--font-body);
+.book__blurb {
+  margin: var(--space-xs) 0 0;
+}
+
+.book__meta-row {
+  align-items: center;
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-between;
+  margin-block-start: var(--space-lg);
+}
+
+.book__meta-row .book__meta {
+  margin-block: 0;
 }
 
 .book__toolbar {
-  border-block-end: 1px solid var(--color-rule);
-  inset-block-start: 0;
-  z-index: var(--z-sticky);
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.book__view-toggle {
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-ink);
+  cursor: pointer;
+  display: inline-flex;
+  block-size: 2rem;
+  inline-size: 2rem;
+  justify-content: center;
+  position: relative;
+
+  input {
+    appearance: none;
+    block-size: 100%;
+    cursor: pointer;
+    inline-size: 100%;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  svg {
+    block-size: 1.05rem;
+    inline-size: 1.05rem;
+    pointer-events: none;
+  }
+
+  &:hover {
+    background-color: var(--color-paper-2);
+  }
+
+  &:has(input:checked) {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ink-reversed);
+  }
+
+  &:has(input:focus-visible) {
+    outline: var(--outline-size) solid var(--color-focus);
+    outline-offset: calc(var(--outline-size) * 2);
+  }
 }
 
 /* Bookmarks — the ochre ribbon that marks your place. */

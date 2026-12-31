@@ -3,7 +3,7 @@
 {{#tag}}
 {{#contentFor "main"}}
 <div class="book" data-reading-progress-course="{{slug}}">
-    <aside class="txt-align-center margin-block">
+    <aside class="book__aside txt-align-center">
         <div class="book__sidebar">
             {{> "cover"}}
         </div>
@@ -14,26 +14,28 @@
             <h1 class="flex flex-column txt-tight-lines txt-align-start">
                 <strong class="book__title txt-x-large--responsive">{{name}}</strong>
             </h1>
-            {{#if @custom.show_reading_time}}
-                <p class="book__meta" data-book-reading-time data-book-tag="{{slug}}" data-content-api-url="{{content_api_url}}" data-content-api-key="{{content_api_key}}"></p>
+            {{#if description}}
+                <p class="book__blurb txt-large--responsive txt-normal txt-align-start">{{description}}</p>
             {{/if}}
+            <div class="book__meta-row">
+                {{#if @custom.show_reading_time}}
+                    <p class="book__meta" data-book-reading-time data-book-reading-time-suffix="{{@custom.reading_time_suffix}}" data-book-tag="{{slug}}" data-content-api-url="{{content_api_url}}" data-content-api-key="{{content_api_key}}"></p>
+                {{/if}}
+                <div class="book__toolbar" role="group" aria-label="Page view">
+                    <label class="book__view-toggle">
+                        <input type="radio" name="view" id="toc-list" value="list" data-toc-view-type="list">
+                        <span class="for-screen-reader">List view</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                    </label>
+
+                    <label class="book__view-toggle">
+                        <input type="radio" name="view" id="toc-grid" value="grid" data-toc-view-type="grid" checked="checked">
+                        <span class="for-screen-reader">Page view</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
+                    </label>
+                </div>
+            </div>
         </header>
-
-        {{#if description}}
-        <p class="book__blurb txt-large--responsive txt-normal txt-align-start">{{description}}</p>
-        {{/if}}
-
-        <div class="book__toolbar fill-white flex gap-half pad-block margin-block-end-half justify-center">
-            <label class="btn txt-medium">
-                <input type="radio" name="view" id="toc-list" value="list" data-toc-view-type="list">
-                <span class="for-screen-reader">List view</span>
-            </label>
-
-            <label class="btn txt-medium">
-                <input type="radio" name="view" id="toc-grid" value="grid" data-toc-view-type="grid" checked="checked">
-                <span class="for-screen-reader">Page view</span>
-            </label>
-        </div>
 
         <menu class="toc margin-none" tabindex="0" data-arrangement-target="container">
             {{#get "posts" filter="tag:{{slug}}" order="published_at asc" limit="100"}}{{#foreach posts}}
@@ -76,7 +78,6 @@
                         <p class="toc__meta">
                             <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
                             {{#if @custom.show_reading_time}}
-                                <span aria-hidden="true">·</span>
                                 <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
                             {{/if}}
                         </p>

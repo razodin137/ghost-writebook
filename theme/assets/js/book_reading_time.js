@@ -13,7 +13,7 @@ export function initBookReadingTime() {
   const domMinutes = sumLeaves(leaves)
 
   if (domMinutes > 0) {
-    target.textContent = formatBookReadingTime(domMinutes)
+    setBookReadingTime(target, domMinutes)
   }
 
   if (leaves.length >= 100) {
@@ -43,9 +43,9 @@ async function updateFromContentApi(target, fallbackMinutes) {
     })
 
     if (minutes > 0) {
-      target.textContent = formatBookReadingTime(minutes)
+      setBookReadingTime(target, minutes)
     } else if (fallbackMinutes > 0) {
-      target.textContent = formatBookReadingTime(fallbackMinutes)
+      setBookReadingTime(target, fallbackMinutes)
     }
   } catch {
     // Keep the server-rendered TOC page total if the API request fails.
@@ -83,10 +83,15 @@ async function fetchAllReadingMinutes({ apiUrl, apiKey, tag }) {
   return minutes
 }
 
-function formatBookReadingTime(minutes) {
+function setBookReadingTime(target, minutes) {
+  target.textContent = formatBookReadingTime(minutes, target.dataset.bookReadingTimeSuffix)
+}
+
+function formatBookReadingTime(minutes, suffix) {
   const hours = Math.floor(minutes / 60)
   const remainder = minutes % 60
   const parts = []
+  const label = suffix?.trim() || "read this book"
 
   if (hours > 0) {
     parts.push(`${hours} ${hours === 1 ? "hour" : "hours"}`)
@@ -96,5 +101,5 @@ function formatBookReadingTime(minutes) {
     parts.push(`${remainder} ${remainder === 1 ? "minute" : "minutes"}`)
   }
 
-  return `${parts.join(" ")} to read this book`
+  return `${parts.join(" ")} to ${label}`
 }

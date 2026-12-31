@@ -40,6 +40,12 @@
                 "type": "boolean",
                 "default": true,
                 "description": "Show reading time on posts and book pages"
+            },
+            "reading_time_suffix": {
+                "type": "text",
+                "default": "read this book",
+                "description": "Text after \"3 minutes to\", e.g. read this book, complete this course",
+                "visibility": "show_reading_time:true"
             }
         }
     }
