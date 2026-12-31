@@ -1,0 +1,12 @@
+{{#if @site.members_enabled}}
+{{#unless @member}}
+<section id="subscribe-cta" class="subscribe-cta txt-align-center" aria-labelledby="subscribe-cta-title">
+    <div class="subscribe-cta__inner">
+        <p class="subscribe-cta__eyebrow txt-caps txt-small--responsive txt-subtle">Subscribe</p>
+        <h2 class="subscribe-cta__title txt-large--responsive txt-tight-lines" id="subscribe-cta-title">Don’t miss the next book.</h2>
+        <p class="subscribe-cta__copy txt-medium--responsive txt-subtle">New books and notes from {{@site.title}}, delivered when they’re published.</p>
+        <a class="btn btn--link subscribe-cta__button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+    </div>
+</section>
+{{/unless}}
+{{/if}}

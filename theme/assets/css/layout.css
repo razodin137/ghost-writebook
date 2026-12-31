@@ -5,7 +5,7 @@
  */
 body {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto auto;
   /* minmax(0, …) — a track's implicit `auto` minimum would otherwise let a
    * 65ch measure push the whole page wider than the viewport at 320px. */
   grid-template-columns: minmax(0, 1fr);
@@ -13,6 +13,7 @@ body {
     "header"
     "toolbar"
     "main"
+    "subscribe"
     "footer";
 }
 
@@ -45,6 +46,10 @@ body {
     text-align: justify;
     widows: 2;
   }
+}
+
+:where(#subscribe-cta) {
+  grid-area: subscribe;
 }
 
 :where(#footer) {

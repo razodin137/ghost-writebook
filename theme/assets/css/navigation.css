@@ -457,7 +457,73 @@ body:has(#main.books) #header > .site-header {
   block-size: 1rem;
 }
 
+/* Subscribe CTA, sitting between the page content and the footer. */
+.subscribe-cta {
+  border-block-start: 1px solid var(--color-rule);
+  padding-block: clamp(var(--space-xl), 5cqi, var(--space-3xl));
+  padding-inline: clamp(var(--space-md), 5vw, var(--space-2xl));
+}
+
+.subscribe-cta__inner {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-inline: auto;
+  max-inline-size: 38rem;
+}
+
+.subscribe-cta__eyebrow,
+.subscribe-cta__title,
+.subscribe-cta__copy {
+  margin: 0;
+}
+
+.subscribe-cta__copy {
+  max-inline-size: 34ch;
+}
+
+.subscribe-cta__button {
+  margin-block-start: var(--space-xs);
+}
+
 /* Footer. */
+.gh-foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-block-end: var(--space-xl);
+}
+
+.gh-foot-social:not(:has(a)) {
+  display: none;
+}
+
+#footer .gh-foot-social a {
+  align-items: center;
+  background-color: var(--color-paper-2);
+  border-radius: 50%;
+  block-size: 2.75rem;
+  color: var(--color-ink);
+  display: inline-flex;
+  inline-size: 2.75rem;
+  justify-content: center;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+#footer .gh-foot-social a:hover {
+  background-color: var(--color-ink);
+  color: var(--color-ink-reversed);
+}
+
+#footer .gh-foot-social svg {
+  block-size: 1.15rem;
+  inline-size: 1.15rem;
+}
+
 #footer .gh-foot {
   padding-block: var(--space-2xl);
   padding-inline: clamp(var(--space-md), 4vw, var(--space-2xl));
