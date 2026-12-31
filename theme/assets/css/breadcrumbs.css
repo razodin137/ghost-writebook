@@ -3,7 +3,7 @@
  * trail ellipsises, it never wraps.
  */
 .breadcrumbs {
-  align-items: baseline;
+  align-items: center;
   display: flex;
   gap: var(--inline-space-half);
   margin-inline: auto;
@@ -38,6 +38,18 @@
         text-decoration: underline;
         text-underline-offset: 0.18em;
       }
+    }
+  }
+
+  .breadcrumbs__home {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.35em;
+
+    svg {
+      block-size: 0.95em;
+      flex-shrink: 0;
+      inline-size: 0.95em;
     }
   }
 

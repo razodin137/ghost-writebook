@@ -138,22 +138,46 @@ p {
   letter-spacing: 0;
 }
 
-/* Italic survives only as body-copy emphasis, and only in running prose. */
+/* A quoted passage reads as a highlighted book page: justified, with
+ * indented paragraphs and no quotation marks or italic. */
 :is(blockquote, .quote) {
-  border-inline-start: 2px solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.1em;
   font-style: italic;
+  line-height: 1.5;
   margin: 1.4lh 0;
-  padding-inline-start: 2ch;
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  text-align: justify;
 
   p {
-    hyphens: none;
+    hyphens: auto;
+    margin-block: 0;
+  }
+
+  p + p {
+    text-indent: 1.5em;
   }
 
   p:first-child {
     margin-block-start: 0;
   }
+
   p:last-child {
     margin-block-end: 0;
+  }
+}
+
+@media (max-width: 70ch) {
+  :is(blockquote, .quote) {
+    padding: var(--space-md);
+    text-align: start;
+  }
+
+  :is(blockquote, .quote) p {
+    text-align: start;
   }
 }
 

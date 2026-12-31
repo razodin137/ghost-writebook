@@ -64,11 +64,11 @@
   --color-ink-reversed: oklch(var(--lch-white));
   --color-muted: oklch(var(--lch-muted));
 
-  /* Accent and interaction */
-  --color-link: oklch(var(--lch-blue));
-  --color-accent: oklch(var(--lch-blue));
+  /* Accent and interaction — Ghost's Design → Theme color drives these when set. */
+  --color-link: var(--ghost-accent-color, oklch(var(--lch-blue)));
+  --color-accent: var(--ghost-accent-color, oklch(var(--lch-blue)));
   --color-accent-ink: oklch(var(--lch-white));
-  --color-focus: oklch(var(--lch-blue));
+  --color-focus: var(--ghost-accent-color, oklch(var(--lch-blue)));
   --color-selected: oklch(var(--lch-blue-light));
   --color-selected-dark: oklch(var(--lch-blue-dark));
   --color-marker: oklch(var(--lch-orange));

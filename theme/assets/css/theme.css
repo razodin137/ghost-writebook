@@ -6,12 +6,8 @@ body:has(#main.books) #main {
 }
 
 /* Ghost editor cards: wide and full-width blocks stay inside the measure. */
-.kg-width-wide {
-  margin-inline: calc(var(--inline-space) * -2);
-}
-
-.kg-width-full {
-  margin-inline: calc(var(--inline-space) * -4);
+:is(.kg-width-wide, .kg-width-full) {
+  margin-inline: 0;
 }
 
 .post__content {
@@ -299,15 +295,15 @@ body:has(#main.books) #main {
   background-color: var(--color-paper-2);
   border-radius: 50%;
   block-size: 2.25rem;
-  color: var(--color-ink);
+  color: var(--color-accent);
   display: inline-flex;
   inline-size: 2.25rem;
   justify-content: center;
 }
 
 #main .author-page__header .author-page__info .author-page__social a:hover {
-  background-color: var(--color-ink);
-  color: var(--color-ink-reversed);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 #main .author-page__header .author-page__info .author-page__social svg {
@@ -511,4 +507,338 @@ body:has(#main.books) #main {
 
 .page--page .post__comments * {
   overflow-anchor: none;
+}
+
+/* Native Ghost cards, dressed in the book's paper, hairline and serif type. */
+#main .page--page .post > .kg-card {
+  margin-block: var(--space-xl);
+}
+
+#main .page--page .post > hr {
+  margin-block: var(--space-xl);
+}
+
+/* Sponsored / call-to-action card. */
+#main .page--page .kg-cta-card {
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  overflow: hidden;
+  padding: clamp(var(--space-lg), 4vw, var(--space-xl));
+}
+
+#main .page--page .kg-cta-sponsor-label-wrapper {
+  border-block-end: 1px solid var(--color-rule);
+  margin: 0 0 var(--space-md);
+  padding: 0 0 var(--space-sm);
+}
+
+#main .page--page .kg-cta-sponsor-label {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+#main .page--page .kg-cta-sponsor-label span:not(a span) {
+  color: inherit;
+}
+
+#main .page--page .kg-cta-content {
+  padding: 0;
+}
+
+#main .page--page .kg-cta-content-inner {
+  gap: var(--space-md);
+}
+
+#main .page--page .post :where(.kg-cta-text) p {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  margin: 0;
+}
+
+#main .page--page .post .kg-card.kg-cta-card a.kg-cta-button {
+  align-self: flex-start;
+  background-color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-btn);
+  color: var(--color-ink-reversed);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-block-size: var(--btn-size);
+  padding: 0.45em 0.9em;
+  text-decoration: none;
+}
+
+/* Callout card: tinted paper note with a printer's-red edge. */
+#main .page--page .kg-callout-card {
+  align-items: flex-start;
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  color: var(--color-ink);
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+}
+
+#main .page--page .kg-callout-card + .kg-callout-card {
+  margin-block-start: var(--space-md);
+}
+
+#main .page--page .kg-callout-card div.kg-callout-emoji {
+  font-size: 1.1em;
+  line-height: 1.5;
+  padding: 0;
+}
+
+#main .page--page .kg-callout-card div.kg-callout-text {
+  font-family: var(--font-body);
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+#main .page--page .post :where(.kg-callout-card div.kg-callout-text) p {
+  margin: 0;
+}
+
+/* Header card: an editorial feature plate, contained to the measure. */
+#main .page--page .kg-header-card {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  margin-block: var(--space-xl);
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+#main .page--page .kg-header-card .kg-header-card-text {
+  padding: clamp(3.5rem, 9vw, 6rem)
+    clamp(var(--space-lg), 6vw, var(--space-2xl));
+}
+
+#main .page--page .kg-header-card h2.kg-header-card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.9em, 4vw, 2.8em);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+
+#main .page--page .kg-header-card .kg-header-card-subheading {
+  font-family: var(--font-body);
+  font-size: clamp(1em, 1.5vw, 1.25em);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-block-start: 0.5em;
+  max-inline-size: 40em;
+}
+
+#main .page--page .kg-header-card .kg-header-card-button {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-btn);
+  color: var(--color-ink) !important;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-block-size: var(--btn-size);
+  padding: 0.45em 0.9em;
+  text-decoration: none;
+}
+
+/* Toggle card: same clean wireframe box as the comments prompt. */
+#main .page--page .kg-toggle-card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  padding: 0;
+}
+
+#main .page--page .kg-toggle-card + .kg-toggle-card {
+  margin-block-start: var(--space-md);
+}
+
+#main .page--page .kg-toggle-heading {
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
+#main .page--page .kg-toggle-card h4.kg-toggle-heading-text {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+#main .page--page .kg-toggle-card .kg-toggle-card-icon {
+  margin: 0;
+}
+
+#main .page--page .post .kg-toggle-card .kg-toggle-heading svg {
+  color: var(--color-muted);
+  inline-size: 1rem;
+}
+
+#main .page--page .kg-toggle-card .kg-toggle-content {
+  padding-inline: var(--space-lg);
+}
+
+#main
+  .page--page
+  .post
+  :where(.kg-toggle-card .kg-toggle-content)
+  :is(p, ol, ul) {
+  font-family: var(--font-body);
+  font-size: 1em;
+  line-height: 1.5;
+  margin-block: 0.5em var(--space-md);
+}
+
+/* Button card: same hairline control voice as the rest of the theme. */
+#main .page--page .post .kg-card.kg-button-card a.kg-btn {
+  align-items: center;
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-btn);
+  color: var(--color-accent-ink);
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  height: auto;
+  justify-content: center;
+  line-height: 1.2;
+  min-block-size: var(--btn-size);
+  padding: 0.45em 0.9em;
+  text-decoration: none;
+}
+
+#main .page--page .post .kg-card.kg-button-card a.kg-btn:where(:hover) {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  opacity: 0.86;
+  text-decoration: none;
+}
+
+/* Ghost's built-in paywall CTA is replaced by partials/post-upgrade-cta.hbs. */
+#main .page--page .post > aside.gh-post-upgrade-cta:not(.post-upgrade-cta) {
+  display: none;
+}
+
+/* Members paywall CTA, inserted where the public preview ends. */
+#main .page--page .gh-post-upgrade-cta {
+  display: block;
+  inline-size: 100%;
+  margin-block: var(--space-xl) var(--space-lg);
+  padding: 0;
+}
+
+#main .page--page .gh-post-upgrade-cta-content {
+  align-items: flex-start;
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    180deg,
+    oklch(var(--lch-always-black) / 0.58) 0%,
+    oklch(var(--lch-always-black)) 78%
+  ) !important;
+  border: 0;
+  border-radius: var(--radius-card);
+  box-sizing: border-box;
+  color: var(--color-always-white);
+  font-family: var(--font-body);
+  gap: var(--space-md);
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  text-align: start;
+  inline-size: 100%;
+}
+
+#main .page--page .gh-post-upgrade-cta h2 {
+  color: var(--color-always-white);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0;
+  padding: 0;
+}
+
+#main .page--page .post :where(.gh-post-upgrade-cta) p {
+  color: oklch(var(--lch-always-white) / 0.72);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  margin: 0;
+}
+
+#main .page--page .post .gh-post-upgrade-cta .post-upgrade-cta__subheading {
+  color: oklch(var(--lch-always-white) / 0.78);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#main
+  .page--page
+  .post
+  .gh-post-upgrade-cta
+  .gh-post-upgrade-cta-content
+  a:not(.gh-btn) {
+  color: var(--color-always-white);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+#main
+  .page--page
+  .post
+  .gh-post-upgrade-cta
+  .gh-post-upgrade-cta-content
+  a.gh-btn {
+  align-items: center;
+  background-color: var(--color-always-white);
+  border: 1px solid var(--color-always-white);
+  border-radius: var(--radius-btn);
+  box-shadow: none;
+  color: var(--color-always-black) !important;
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 600;
+  justify-content: center;
+  margin: 0;
+  min-block-size: var(--btn-size);
+  padding: 0.45em 0.9em;
+  text-decoration: none;
+}
+
+#main
+  .page--page
+  .post
+  .gh-post-upgrade-cta
+  .gh-post-upgrade-cta-content
+  a.gh-btn:hover {
+  background-color: transparent;
+  color: var(--color-always-white) !important;
+  opacity: 1;
+  text-decoration: none;
 }

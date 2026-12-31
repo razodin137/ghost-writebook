@@ -9,6 +9,7 @@ import { markLastReadCourse } from "./reading_progress.js"
 import { observeReadingProgress } from "./reading_tracker.js"
 
 const WHITESPACE = /\s+/
+const LINE_BREAK = /<br\s*\/?>/i
 
 function readData(element, name) {
   return element.dataset[name] ?? ""
@@ -21,6 +22,48 @@ function setupAuthorFirstNames() {
     if (firstName) {
       element.textContent = firstName
     }
+  })
+}
+
+function setupBlockquoteParagraphs() {
+  document.querySelectorAll("#main blockquote").forEach((quote) => {
+    if (!quote.querySelector("p")) {
+      const lines = quote.innerHTML
+        .split(LINE_BREAK)
+        .map((line) => line.trim())
+        .filter(Boolean)
+
+      if (lines.length > 1) {
+        quote.innerHTML = lines.map((line) => `<p>${line}</p>`).join("")
+      }
+
+      return
+    }
+
+    quote.querySelectorAll("p").forEach((paragraph) => {
+      if (!LINE_BREAK.test(paragraph.innerHTML)) {
+        return
+      }
+
+      const lines = paragraph.innerHTML
+        .split(LINE_BREAK)
+        .map((line) => line.trim())
+        .filter(Boolean)
+
+      if (lines.length <= 1) {
+        return
+      }
+
+      const fragment = document.createDocumentFragment()
+
+      lines.forEach((line) => {
+        const next = document.createElement("p")
+        next.innerHTML = line
+        fragment.append(next)
+      })
+
+      paragraph.replaceWith(fragment)
+    })
   })
 }
 
@@ -54,5 +97,6 @@ initPageNav()
 initBookReadingTime()
 initOffCanvas()
 initLazyApps()
+setupBlockquoteParagraphs()
 setupAuthorFirstNames()
 setupReadingProgress()

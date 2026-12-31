@@ -1,6 +1,8 @@
 {{! Running-head trail. }}
 <div class="breadcrumbs">
-    <a href="{{@site.url}}/"><span class="for-screen-reader">All books</span></a>
+    <a class="breadcrumbs__home" href="{{@site.url}}/" aria-label="{{t "Home"}}">
+        {{> "icons/home"}}
+    </a>
     <span class="flex-item-no-shrink">▸</span>
     <strong>{{title}}</strong>
 </div>

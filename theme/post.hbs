@@ -12,7 +12,9 @@
         {{/prev_post}}
     </div>
     <div class="breadcrumbs">
-        <a href="{{@site.url}}/"><span class="for-screen-reader">All books</span></a>
+        <a class="breadcrumbs__home" href="{{@site.url}}/" aria-label="{{t "Home"}}">
+            {{> "icons/home"}}
+        </a>
         <span class="flex-item-no-shrink">▸</span>
         <a href="{{primary_tag.url}}">{{primary_tag.name}}</a>
         <span class="flex-item-no-shrink">▸</span>
@@ -77,6 +79,9 @@
             </figure>
         {{/if}}
         {{content}}
+        {{#unless access}}
+            {{> "post-upgrade-cta"}}
+        {{/unless}}
         {{#if @custom.show_authors}}
             {{#if authors}}
                 <section class="post__written-by" aria-label="{{t "Written by"}}">

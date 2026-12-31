@@ -26,6 +26,9 @@
     {{/if}}
     <article class="post">
         {{content}}
+        {{#unless access}}
+            {{> "post-upgrade-cta"}}
+        {{/unless}}
     </article>
 </div>
 {{/contentFor}}

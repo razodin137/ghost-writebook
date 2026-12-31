@@ -1,0 +1,12 @@
+<aside class="gh-post-upgrade-cta post-upgrade-cta">
+    <div class="gh-post-upgrade-cta-content">
+        <h2>{{t "This area is for subscribers only."}}</h2>
+        <h5 class="post-upgrade-cta__subheading">{{t "To see the rest?"}}</h5>
+        {{#if @member}}
+            <a class="gh-btn" data-portal="account/plans" href="#/portal/account/plans">{{t "Upgrade your account"}}</a>
+        {{else}}
+            <a class="gh-btn" data-portal="signup" href="#/portal/signup">{{t "Subscribe"}}</a>
+            <p><small>{{t "Already a member?"}} <a data-portal="signin" href="#/portal/signin">{{t "Sign In"}}</a></small></p>
+        {{/if}}
+    </div>
+</aside>
