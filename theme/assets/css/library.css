@@ -57,12 +57,14 @@ body:has(#main.books) #main {
  * becomes an absolutely centred plate, the selected one a six-sided object.
  */
 .library--shelf {
-  --shelf-width: clamp(6.4rem, 14cqi, 10rem);
+  --shelf-width: clamp(7rem, 16cqi, 8.5rem);
   --shelf-height: calc(var(--shelf-width) * 1.6);
   --shelf-depth: calc(var(--shelf-width) * 0.15);
   --shelf-turn: 26s;
   --shelf-enter: 760ms;
   --shelf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --shelf-glide: 900ms;
+  --shelf-glide-ease: var(--ease-in-out);
   --shelf-face: var(--color-paper);
   --shelf-edge: var(--color-paper-2);
 }
@@ -231,11 +233,16 @@ body:has(#main.books) #main {
 
 .library--shelf.library--ready {
   display: block;
-  overflow: clip;
-  padding-block: clamp(var(--space-lg), 6cqi, var(--space-3xl));
+  min-block-size: calc(100svh - 5rem);
+  padding-block: clamp(var(--space-xl), 5cqi, var(--space-3xl));
   padding-inline: clamp(var(--space-md), 5cqi, var(--space-2xl));
   position: relative;
   touch-action: pan-y;
+}
+
+html:has(#main.books),
+body:has(#main.books) {
+  overflow-x: clip;
 }
 
 .library:focus,
@@ -244,7 +251,7 @@ body:has(#main.books) #main {
 }
 
 .library--shelf.library--ready .shelf {
-  block-size: calc(var(--shelf-height) * 2.9);
+  block-size: var(--shelf-content-bottom, calc(var(--shelf-height) * 2.85));
   display: block;
   inline-size: 100%;
   perspective: 1500px;
@@ -261,14 +268,15 @@ body:has(#main.books) #main {
     oklch(var(--lch-always-black) / 0.14),
     transparent 68%
   );
-  block-size: 8%;
+  block-size: 1.75rem;
   content: "";
   inline-size: min(40rem, 55%);
-  inset: auto auto 8% 50%;
+  inset: auto auto auto 50%;
   opacity: 0.55;
   pointer-events: none;
   position: absolute;
-  transform: translateX(-50%);
+  top: calc(var(--shelf-book-bottom, 0px) + var(--space-sm));
+  transform: translate(-50%, -50%);
 }
 
 .library--shelf.library--ready .shelf,
@@ -304,16 +312,18 @@ body:has(#main.books) #main {
   margin: 0;
   pointer-events: auto;
   position: absolute;
-  top: 50%;
-  transform: translate3d(-50%, -50%, 0);
+  top: var(--shelf-top-offset, 0px);
+  transform: translate3d(-50%, 0, 0);
   transform-origin: 50% 50%;
   transform-style: preserve-3d;
-  transition: transform 680ms var(--shelf-ease);
-  will-change: transform;
+  transition:
+    transform var(--shelf-glide) var(--shelf-glide-ease),
+    opacity var(--shelf-glide) var(--shelf-glide-ease);
+  will-change: transform, opacity;
 }
 
 .library--shelf.library--ready .shelf__link-position {
-  transition: transform 680ms var(--shelf-ease);
+  transition: transform var(--shelf-glide) var(--shelf-glide-ease);
 }
 
 /* The selected book: one fast turn into place, then a slow continuous turn. */
@@ -335,7 +345,7 @@ body:has(#main.books) #main {
 .library--shelf.library--ready .shelf__book h2 {
   border-block-start: 1px solid var(--color-rule);
   inline-size: max-content;
-  inset-block-start: calc(100% + var(--space-lg));
+  inset-block-start: calc(100% + var(--shelf-overhang, 0px) + var(--space-2xl));
   left: 50%;
   margin: 0;
   max-inline-size: 24ch;
@@ -351,24 +361,6 @@ body:has(#main.books) #main {
 .library--shelf.library--ready .shelf__book.is-selected h2 {
   opacity: 1;
   visibility: visible;
-}
-
-.library--shelf.library--ready
-  .shelf__book.is-selected
-  .shelf__link-position::after {
-  background: radial-gradient(
-    ellipse at center,
-    oklch(var(--lch-always-black) / 0.22),
-    transparent 70%
-  );
-  block-size: 0.9rem;
-  content: "";
-  filter: blur(5px);
-  inline-size: 78%;
-  inset: auto auto -1.1rem 50%;
-  pointer-events: none;
-  position: absolute;
-  transform: translateX(-50%);
 }
 
 .shelf__new {
@@ -396,12 +388,14 @@ body:has(#main.books) #main {
   display: flex;
   gap: var(--space-lg);
   justify-content: center;
-  margin-block-start: var(--space-xl);
+  margin-block-start: var(--space-lg);
   position: relative;
   z-index: var(--z-raised);
 }
 
 .library--shelf.library--ready .shelf__nav {
+  --btn-size: 3.25rem;
+
   background-color: var(--color-paper);
   box-shadow: var(--shadow-whisper);
 }

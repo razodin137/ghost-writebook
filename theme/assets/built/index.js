@@ -214,6 +214,7 @@ class LibraryShelf {
 
     const observer = new ResizeObserver(() => this.#scheduleRender())
     observer.observe(this.element)
+    document.fonts?.ready.then(() => this.#scheduleRender())
     this.#focus()
 
     window.addEventListener("pageshow", () => this.#focus())
@@ -348,13 +349,19 @@ class LibraryShelf {
       return
     }
 
-    const stageWidth = this.element.querySelector(".shelf")?.clientWidth || this.element.clientWidth
+    const shelf = this.element.querySelector(".shelf")
+    const stageWidth = shelf?.clientWidth || this.element.clientWidth
     const compact = stageWidth < 540
     const maxVisibleDistance = compact ? 1 : MAX_VISIBLE_DISTANCE
     const baseWidth = this.books[0].offsetWidth || 160
-    const step = Math.min(baseWidth * 1.08, stageWidth * 0.31)
-    const selectedScale = compact ? 1.16 : 1.36
+    const baseHeight = this.books[0].offsetHeight || baseWidth * 1.6
+    const step = Math.min(baseWidth * 1.5, stageWidth * (compact ? 0.35 : 0.31))
+    const selectedScale = compact ? 1.28 : 1.5
     const sideScale = compact ? 0.62 : 0.68
+    const selectedOffset = ((selectedScale - 1) / 2) * baseHeight
+
+    shelf?.style.setProperty("--shelf-top-offset", `${selectedOffset}px`)
+    shelf?.style.setProperty("--shelf-book-bottom", `${selectedScale * baseHeight}px`)
 
     for (const [ index, book ] of this.books.entries()) {
       const distance = index - this.#index
@@ -369,11 +376,11 @@ class LibraryShelf {
       const rotateY = selected ? 0 : Math.max(-22, Math.min(22, -distance * 9))
       const z = absoluteDistance * -48
 
-      book.style.transform = `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${z}px) rotateY(${rotateY}deg)`
+      book.style.transform = `translate3d(calc(-50% + ${x}px), ${y}px, ${z}px) rotateY(${rotateY}deg)`
       book.style.opacity = selected ? 1 : Math.max(0, 0.86 - (absoluteDistance - 1) * 0.14)
       book.style.zIndex = 100 - absoluteDistance
-      book.style.visibility = visible ? "visible" : "hidden"
       book.style.pointerEvents = visible ? "" : "none"
+      book.style.setProperty("--shelf-overhang", `${((scale - 1) / 2) * baseHeight}px`)
       book.toggleAttribute("inert", !visible)
       book.classList.toggle("is-selected", selected)
       book.setAttribute("aria-current", selected ? "true" : "false")
@@ -390,6 +397,25 @@ class LibraryShelf {
     }
 
     this.#renderControls()
+    this.#positionControls(shelf)
+  }
+
+  #positionControls(shelf) {
+    const headings = this.books
+      .map((book) => book.querySelector("h2"))
+      .filter(Boolean)
+    const selectedHeading = this.books[this.#index]?.querySelector("h2")
+
+    if (!shelf || !selectedHeading || headings.length === 0) {
+      return
+    }
+
+    const selectedBook = this.books[this.#index]
+    const headingTop = selectedBook.offsetTop + selectedHeading.offsetTop
+    const tallestHeading = Math.max(...headings.map((heading) => heading.offsetHeight))
+    const contentBottom = Math.ceil(headingTop + tallestHeading)
+
+    shelf.style.setProperty("--shelf-content-bottom", `${contentBottom}px`)
   }
 
   #renderControls() {
