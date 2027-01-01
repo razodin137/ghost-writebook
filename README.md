@@ -36,3 +36,4 @@ Full details, content conventions, layout map and the JS rebundle step are in [t
 
 - `house check` — house style gate at the repo root (see `AGENTS.md`).
 - `gscan theme` — Ghost theme compatibility check (Ghost 6.x).
+- `./scripts/sync-ghost-theme.sh` — refresh the local Ghost (`ghost.localhost`): bumps every CSS `@import` `?v=` cache-bust, runs `house check` and `gscan@latest`, rebuilds `ghost-writebook-theme.zip`, rsyncs `theme/` into `campfire-ghost`'s theme directory, restarts the container, and prints the served `screen.css` hash.
