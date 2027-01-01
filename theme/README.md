@@ -18,12 +18,13 @@ Dope's navigation is ported on top of the Writebook shell: logo + burger header,
 - **Homepage is the book shelf.** `/` and `/courses/` render the Writebook turntable over public tags: each book's cover is its tag feature image (or its tag color cloth cover, or the drawn empty cover), selected large and the rest fanning out in perspective; arrow keys and swipe move between books. A featured cover's spine cloth is sampled from its dominant hue (`assets/js/spine_color.js`); a tag's accent color overrides detection, and near-grayscale covers fall back to white. Turn off **Detect spine color** in theme settings to use the tag color or white without sampling.
 - **Lessons are posts.** A post whose primary tag is the course tag renders as a leaf: back arrow in the site header, running-head breadcrumbs, excerpt and featured image below the title, and the body in the reading measure (`65ch`).
 - **Pages without a featured image** render their title, excerpt and post content directly inside the book TOC card, clipped to the page shape.
-- **Progress is remembered.** `reading_progress_<course-slug>` is a cookie holding `lessonSlug/paragraphIndex/percent`. The TOC marks the last-read leaf with the ochre bookmark ribbon positioned at the approximate reading percentage on its page card; returning to a lesson scrolls back to the last visible paragraph. No account, no server.
+- **Progress is remembered.** `reading_progress_<course-slug>` is a cookie holding `lessonSlug/paragraphIndex/percent`. The TOC marks the last-read leaf with the ochre bookmark ribbon positioned at the approximate reading percentage on its page card, shelf covers carry the same bookmark ribbon, and the book page offers **Continue reading** with the lesson count and approximate minutes left (`12 of 24 lessons · ~35 min left`). Returning to a lesson scrolls back to the last visible paragraph. No account, no server.
 - **Dope navigation.** Every page carries the Dope-style top bar (site logo or title + burger) that opens the off-canvas menu with Ghost navigation, recent posts, recommendations, secondary links, search and social accounts. The footer carries copyright, secondary navigation and the Ghost credit.
 - **The Writebook look.** Newsprint tokens (`colors.css`), Newsreader + Spectral + IBM Plex Mono self-hosted, hairline rules, square corners, and the print-register motion. `assets/css/*` is the source, `assets/built/screen.css` is a plain `@import` bundle; `navigation.css` styles the ported Dope chrome with the same tokens.
 - **Selectable background color.** Ghost Admin → Settings → Design & branding → Theme settings → Background color sets the light-mode page background (default `#F7F3EB`, the Newsprint paper); dark mode keeps the night edition.
 - **Comments on posts.** Ghost's member comments render below every post by default when Comments are enabled in Ghost Admin → Settings → Membership. Turn off **Show comments** in Theme settings to hide the section.
 - **Technical-content polish.** Images in lessons and pages (and feature images) open in a keyboard-accessible lightbox that shows the largest `srcset` candidate and the figure caption; `<figcaption>` under content figures is styled; each code block gets a copy button; every lesson has a share / copy-link button using the Web Share API when available.
+- **Print / save as PDF.** Every book has a print view at `?print` (cover, contents, and one leaf per lesson, from `print.css`) with a browser Print button. Only lessons the current reader can access are included; locked lessons stay out of both the contents and the print document.
 
 ## Book locks are presentation gates, not protection
 
@@ -60,12 +61,15 @@ Set every post that must be protected individually (batch-select the tag's posts
 
 ## Content conventions
 
-| You want                 | Tag it                                     |
-| ------------------------ | ------------------------------------------ |
-| a course                 | a **public tag** (slug = URL)              |
-| a course post (optional) | `#course`                                  |
-| a lesson                 | a post whose primary tag is the course tag |
-| the `/courses/` listing  | a Page with slug `courses`                 |
+| You want                  | Tag it                                                             |
+| ------------------------- | ------------------------------------------------------------------ |
+| a course                  | a **public tag** (slug = URL)                                      |
+| a course post (optional)  | `#course`                                                          |
+| a lesson                  | a post whose primary tag is the course tag                         |
+| a chapter marker in a TOC | a post whose primary tag is the course tag, also tagged `#section` |
+| the `/courses/` listing   | a Page with slug `courses`                                         |
+
+A `#section` post marks a chapter in its course TOC: its title (and optional excerpt or body) renders as the chapter heading instead of a lesson leaf, positioned by publish date like the lessons. It also renders as a section heading in the print contents.
 
 ## Theme layout
 
@@ -83,7 +87,7 @@ assets/css/            Writebook stylesheets + navigation.css (Dope chrome),
 assets/built/          screen.css bundle, fonts.css, index.js, fonts, covers
 assets/js/             ES modules: reading_progress, reading_tracker, library,
                        spine_color, off_canvas, toc_view, book_locks,
-                       technical_content, cookie/timing helpers
+                       technical_content, print_view, cookie/timing helpers
 routes.yaml            optional collections and taxonomies
 ```
 
@@ -95,7 +99,7 @@ routes.yaml            optional collections and taxonomies
 node -e '
 const fs = require("fs")
 let out = ""
-for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","spine_color","toc_view","page_nav","book_reading_time","off_canvas","lazy_apps","technical_content","index"]) {
+for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","spine_color","toc_view","page_nav","book_reading_time","off_canvas","lazy_apps","technical_content","print_view","index"]) {
   const s = fs.readFileSync("assets/js/" + f + ".js", "utf8")
     .replace(/^import .*$/gm, "")
     .replace(/^export (async function|function|class|const|let) /gm, "$1 ")

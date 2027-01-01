@@ -8,6 +8,26 @@ body.print-layout {
   display: block;
 }
 
+body.print-layout #header,
+body.print-layout #toolbar,
+body.print-layout #subscribe-cta,
+body.print-layout #footer,
+body.print-layout .off-canvas,
+body.print-layout .dimmer {
+  display: none;
+}
+
+body.print-layout #main {
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+}
+
+body.print-layout #main > .book {
+  display: none;
+}
+
 .print-actions {
   display: flex;
   gap: var(--space-sm);
@@ -19,6 +39,12 @@ body.print-layout {
   margin-inline: auto;
   max-inline-size: 68ch;
   padding: var(--space-xl) var(--inline-space) var(--space-3xl);
+  text-align: start;
+}
+
+body:not(.print-layout) .print-actions,
+body:not(.print-layout) .print-book {
+  display: none;
 }
 
 .print-cover {
@@ -95,6 +121,16 @@ body.print-layout {
   padding-block: var(--space-2xs);
 }
 
+.print-toc .print-toc__section {
+  border-block-end: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.print-toc li + .print-toc__section {
+  margin-block-start: var(--space-sm);
+}
+
 .print-leaf {
   break-inside: auto;
 }
@@ -149,6 +185,10 @@ body.print-layout {
 
   body.print-layout {
     background: #fff;
+  }
+
+  body.print-layout #main {
+    inline-size: unset;
   }
 
   .print-book {

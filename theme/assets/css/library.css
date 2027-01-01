@@ -91,6 +91,14 @@ body:has(#main.books) #main {
   transform-style: preserve-3d;
 }
 
+.shelf__progress {
+  display: contents;
+}
+
+.shelf__progress[hidden] {
+  display: none;
+}
+
 .shelf__object {
   block-size: 100%;
   display: block;

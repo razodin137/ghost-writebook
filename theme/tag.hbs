@@ -17,6 +17,13 @@
             {{#if description}}
                 <p class="book__blurb txt-large--responsive txt-normal txt-align-start">{{description}}</p>
             {{/if}}
+            <div class="book__progress" data-book-progress-panel hidden>
+                <a class="btn btn--reversed book__continue" href="#" data-book-continue>
+                    <span>{{t "Continue reading"}}</span>
+                    {{> "icons/arrow-right"}}
+                </a>
+                <p class="book__progress-summary" data-book-progress-summary></p>
+            </div>
             <div class="book__meta-row">
                 {{#if @custom.show_reading_time}}
                     <p class="book__meta" data-book-reading-time data-book-reading-time-suffix="{{@custom.reading_time_suffix}}" data-book-tag="{{slug}}" data-content-api-url="{{content_api_url}}" data-content-api-key="{{content_api_key}}"></p>
@@ -33,65 +40,131 @@
                         <span class="for-screen-reader">Page view</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
                     </label>
+
+                    <a class="btn book__print" href="{{url}}?print" data-print-book-link>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        <span class="for-screen-reader">{{t "Print or save as PDF"}}</span>
+                    </a>
                 </div>
             </div>
         </header>
 
         <menu class="toc margin-none" tabindex="0" data-arrangement-target="container">
-            {{#get "posts" filter="tag:{{slug}}" order="published_at asc" limit="100"}}{{#foreach posts}}
-                <li class="toc__leaf arrangement__item toc__leaf--page{{#if feature_image}} toc__leaf--picture{{else}} toc__leaf--text{{/if}}" id="leaf_{{slug}}" data-reading-time="{{reading_time minute="1" minutes="%"}}">
+            {{#get "posts" filter="tag:{{slug}}" order="published_at asc" limit="100" include="tags"}}{{#foreach posts}}
+                <li class="toc__leaf arrangement__item{{#has tag="#section"}} toc__leaf--section{{else}} toc__leaf--page{{#if feature_image}} toc__leaf--picture{{else}} toc__leaf--text{{/if}}{{/has}}" id="leaf_{{slug}}"{{#has tag="#section"}}{{else}} data-reading-time="{{reading_time minute="1" minutes="%"}}"{{/has}}>
                     <span class="toc__thumbnail">
                         <a href="{{url}}" class="toc__link" aria-hidden="true"></a>
-                        {{#if feature_image}}
-                            <img
-                                srcset="{{img_url feature_image size="s" format="webp"}} 320w,
-                                        {{img_url feature_image size="m" format="webp"}} 600w,
-                                        {{img_url feature_image size="l" format="webp"}} 960w"
-                                sizes="(min-width: 70ch) 12rem, 30vw"
-                                src="{{img_url feature_image size="m" format="webp"}}"
-                                alt=""
-                                loading="lazy"
-                            >
+                        {{#has tag="#section"}}
+                            {{> "toc-page-preview"}}
                         {{else}}
-                            <div class="toc__page-content">
-                                <h1 class="toc__page-title">{{title}}</h1>
-                                {{#if custom_excerpt}}
-                                    <p class="toc__page-excerpt">{{custom_excerpt}}</p>
-                                {{/if}}
-                                {{content}}
-                            </div>
-                        {{/if}}
-                        {{#unless access}}
-                            <span class="toc__lock">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 4a1.5 1.5 0 0 1 .75 2.8V18a.75.75 0 0 1-1.5 0v-1.2A1.5 1.5 0 0 1 12 14Z" fill="currentColor"/></svg>
-                                <span class="for-screen-reader">Locked</span>
+                            {{#if feature_image}}
+                                <img
+                                    srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                                            {{img_url feature_image size="m" format="webp"}} 600w,
+                                            {{img_url feature_image size="l" format="webp"}} 960w"
+                                    sizes="(min-width: 70ch) 12rem, 30vw"
+                                    src="{{img_url feature_image size="m" format="webp"}}"
+                                    alt=""
+                                    loading="lazy"
+                                >
+                            {{else}}
+                                {{> "toc-page-preview"}}
+                            {{/if}}
+                            {{#unless access}}
+                                <span class="toc__lock">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 4a1.5 1.5 0 0 1 .75 2.8V18a.75.75 0 0 1-1.5 0v-1.2A1.5 1.5 0 0 1 12 14Z" fill="currentColor"/></svg>
+                                    <span class="for-screen-reader">Locked</span>
+                                </span>
+                            {{/unless}}
+                            <span class="toc__bookmark" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" width="64px" height="64px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="m17.01 54.01v-42.98c0-1.65685 1.34315-3 3-3h24c1.65685 0 3 1.34315 3 3v42.98c0 1.10457-.895431 2-2 2-.34994 0-.693756-.0918173-.997105-.266281l-11.5039-6.61564c-.308638-.17748-.688362-.17748-.997 0l-11.5046 6.6153c-.957413.550849-2.1801.221264-2.73095-.736149-.174564-.303405-.266442-.647312-.266451-.997351z" fill-rule="evenodd" fill="var(--color-marker)" />
+                                </svg>
                             </span>
-                        {{/unless}}
-                        <span class="toc__bookmark" aria-hidden="true">
-                            <svg viewBox="0 0 64 64" width="64px" height="64px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path d="m17.01 54.01v-42.98c0-1.65685 1.34315-3 3-3h24c1.65685 0 3 1.34315 3 3v42.98c0 1.10457-.895431 2-2 2-.34994 0-.693756-.0918173-.997105-.266281l-11.5039-6.61564c-.308638-.17748-.688362-.17748-.997 0l-11.5046 6.6153c-.957413.550849-2.1801.221264-2.73095-.736149-.174564-.303405-.266442-.647312-.266451-.997351z" fill-rule="evenodd" fill="var(--color-marker)" />
-                            </svg>
-                        </span>
+                        {{/has}}
                     </span>
                     <a href="{{url}}" class="toc__title min-width"><span class="overflow-ellipsis">{{title}}</span></a>
-                    {{#if @custom.show_published_dates}}
-                        <p class="toc__meta">
-                            <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
-                            {{#if @custom.show_reading_time}}
-                                <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
-                            {{/if}}
-                        </p>
-                    {{else}}
-                        {{#if @custom.show_reading_time}}
+                    {{#has tag="#section"}}{{else}}
+                        {{#if @custom.show_published_dates}}
                             <p class="toc__meta">
-                                <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
+                                <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM D, YYYY"}}</time>
+                                {{#if @custom.show_reading_time}}
+                                    <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
+                                {{/if}}
                             </p>
+                        {{else}}
+                            {{#if @custom.show_reading_time}}
+                                <p class="toc__meta">
+                                    <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
+                                </p>
+                            {{/if}}
                         {{/if}}
-                    {{/if}}
+                    {{/has}}
                 </li>
             {{/foreach}}{{/get}}
         </menu>
     </div>
 </div>
+
+<div class="print-actions no-print" data-print-actions>
+    <a class="btn" href="{{url}}" data-print-back>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24"><path d="M21.864 9.5H10.257a.25.25 0 0 1-.174-.43l3.864-3.721a2.61 2.61 0 0 0-.075-3.682 2.61 2.61 0 0 0-3.68-.077L.4 11.289A1 1 0 0 0 .392 12.7l9.625 9.724a2.66 2.66 0 0 0 3.755-3.757l-3.729-3.733a.25.25 0 0 1 .177-.427h11.673c1.556 0 2-1.675 2-2.511A2.28 2.28 0 0 0 21.864 9.5"/></svg>
+        <span>{{t "Back to book"}}</span>
+    </a>
+
+    <button type="button" class="btn btn--reversed" data-print-action>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>{{t "Print or save as PDF"}}</span>
+    </button>
+</div>
+
+<article class="print-book" data-print-book aria-label="{{t "Print view of"}} {{name}}">
+    <header class="print-cover">
+        {{#if feature_image}}
+            <div class="print-cover__image">
+                <img src="{{img_url feature_image size="l" format="webp"}}" alt="{{t "Cover for"}} {{name}}">
+            </div>
+        {{/if}}
+
+        <h1 class="print-cover__title">{{name}}</h1>
+        {{#if description}}
+            <p class="print-cover__subtitle">{{description}}</p>
+        {{/if}}
+        <p class="print-cover__colophon">{{@site.title}}</p>
+    </header>
+
+    {{#get "posts" filter="tag:{{slug}}" order="published_at asc" limit="100" include="tags"}}
+        <nav class="print-toc" aria-label="{{t "Contents"}}">
+            <h2>{{t "Contents"}}</h2>
+            <ol>
+                {{#foreach posts}}
+                    {{#has tag="#section"}}
+                        <li class="print-toc__section">{{title}}</li>
+                    {{else}}
+                        {{#if access}}
+                            <li><a href="#print_leaf_{{slug}}">{{title}}</a></li>
+                        {{/if}}
+                    {{/has}}
+                {{/foreach}}
+            </ol>
+        </nav>
+
+        {{#foreach posts}}
+            {{#has tag="#section"}}
+                <section id="print_leaf_{{slug}}" class="print-leaf print-leaf--section">
+                    <h2 class="print-leaf__title">{{title}}</h2>
+                    <div class="page--section page__body post__content">{{content}}</div>
+                </section>
+            {{else}}
+                {{#if access}}
+                    <section id="print_leaf_{{slug}}" class="print-leaf print-leaf--page">
+                        <h2 class="print-leaf__title">{{title}}</h2>
+                        <div class="page--page page__body post__content">{{content}}</div>
+                    </section>
+                {{/if}}
+            {{/has}}
+        {{/foreach}}
+    {{/get}}
+</article>
 {{/contentFor}}
 {{/tag}}

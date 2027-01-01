@@ -176,7 +176,7 @@
   line-height: 1.25;
   text-decoration: none;
 
-  .leaf--section &,
+  .toc__leaf--section &,
   .toc__container:where(:has(#toc-grid:checked)) & {
     font-weight: 600;
   }
