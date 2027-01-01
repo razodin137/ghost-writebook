@@ -34,13 +34,27 @@
 {{#contentFor "main"}}
 <div class="page--page" data-reading-progress-course="{{primary_tag.slug}}" data-book-tags="{{#foreach tags}}{{slug}}::{{name}}{{#unless @last}}||{{/unless}}{{/foreach}}">
     <article class="post">
-        {{#if @custom.show_published_dates}}
-            {{> "post-meta"}}
-        {{else}}
-            {{#if @custom.show_reading_time}}
+        <div class="post__meta-row">
+            {{#if @custom.show_published_dates}}
                 {{> "post-meta"}}
+            {{else}}
+                {{#if @custom.show_reading_time}}
+                    {{> "post-meta"}}
+                {{/if}}
             {{/if}}
-        {{/if}}
+            <button class="post__share" type="button" data-share-link
+                    data-url="{{url absolute="true"}}"
+                    data-title="{{title}}"
+                    data-label-share="{{t "Share"}}"
+                    data-label-copy="{{t "Copy link"}}"
+                    data-label-copied="{{t "Link copied"}}"
+                    data-label-failed="{{t "Copy failed"}}"
+                    data-status-copied="{{t "Lesson link copied to clipboard"}}">
+                {{> "icons/share"}}
+                <span class="post__share-label">{{t "Share"}}</span>
+                <span class="for-screen-reader" role="status"></span>
+            </button>
+        </div>
         <h1 class="book__title txt-xx-large txt-align-start margin-block-end">{{title}}</h1>
         {{#if custom_excerpt}}
             <p class="post__excerpt">{{custom_excerpt}}</p>

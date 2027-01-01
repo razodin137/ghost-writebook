@@ -23,6 +23,7 @@ Dope's navigation is ported on top of the Writebook shell: logo + burger header,
 - **The Writebook look.** Newsprint tokens (`colors.css`), Newsreader + Spectral + IBM Plex Mono self-hosted, hairline rules, square corners, and the print-register motion. `assets/css/*` is the source, `assets/built/screen.css` is a plain `@import` bundle; `navigation.css` styles the ported Dope chrome with the same tokens.
 - **Selectable background color.** Ghost Admin → Settings → Design & branding → Theme settings → Background color sets the light-mode page background (default `#F7F3EB`, the Newsprint paper); dark mode keeps the night edition.
 - **Comments on posts.** Ghost's member comments render below every post by default when Comments are enabled in Ghost Admin → Settings → Membership. Turn off **Show comments** in Theme settings to hide the section.
+- **Technical-content polish.** Images in lessons and pages (and feature images) open in a keyboard-accessible lightbox that shows the largest `srcset` candidate and the figure caption; `<figcaption>` under content figures is styled; each code block gets a copy button; every lesson has a share / copy-link button using the Web Share API when available.
 
 ## Book locks are presentation gates, not protection
 
@@ -76,11 +77,13 @@ tag.hbs                course page: cover, title, blurb, TOC grid/list
 post.hbs               lesson page: breadcrumbs, feature image, reading body
 page.hbs, error.hbs    plain page and error
 partials/              site-header, side-menu, book-shelf, cover,
-                       breadcrumbs, icons
-assets/css/            Writebook stylesheets + navigation.css (Dope chrome), theme.css glue
+                       breadcrumbs, lightbox, icons
+assets/css/            Writebook stylesheets + navigation.css (Dope chrome),
+                       technical.css and theme.css glue
 assets/built/          screen.css bundle, fonts.css, index.js, fonts, covers
 assets/js/             ES modules: reading_progress, reading_tracker, library,
-                       spine_color, off_canvas, toc_view, cookie/timing helpers
+                       spine_color, off_canvas, toc_view, book_locks,
+                       technical_content, cookie/timing helpers
 routes.yaml            optional collections and taxonomies
 ```
 
@@ -92,7 +95,7 @@ routes.yaml            optional collections and taxonomies
 node -e '
 const fs = require("fs")
 let out = ""
-for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","spine_color","toc_view","page_nav","book_reading_time","off_canvas","lazy_apps","index"]) {
+for (const f of ["cookie_helpers","timing_helpers","reading_progress","reading_tracker","library","spine_color","toc_view","page_nav","book_reading_time","off_canvas","lazy_apps","technical_content","index"]) {
   const s = fs.readFileSync("assets/js/" + f + ".js", "utf8")
     .replace(/^import .*$/gm, "")
     .replace(/^export (async function|function|class|const|let) /gm, "$1 ")

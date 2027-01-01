@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}" class="{{#if @custom.locked_books}}book-locks-pending{{/if}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}" data-book-locks="{{@custom.locked_books}}" data-member-state="{{#if @member}}member{{else}}visitor{{/if}}" data-member-paid="{{#if @member.paid}}true{{else}}false{{/if}}" data-member-tiers="{{#if @member}}{{#foreach @member.subscriptions}}{{#match status "!=" "canceled"}}{{#if tier.slug}}{{tier.slug}}||{{/if}}{{#if tier.name}}{{tier.name}}||{{/if}}{{/match}}{{/foreach}}{{/if}}">
+<html lang="{{@site.locale}}" class="{{#if @custom.locked_books}}book-locks-pending{{/if}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}" data-book-locks="{{@custom.locked_books}}" data-member-state="{{#if @member}}member{{else}}visitor{{/if}}" data-member-paid="{{#if @member.paid}}true{{else}}false{{/if}}" data-member-tiers="{{#if @member}}{{#foreach @member.subscriptions}}{{#match status "!=" "canceled"}}{{#if tier.slug}}{{tier.slug}}||{{/if}}{{#if tier.name}}{{tier.name}}||{{/if}}{{/match}}{{/foreach}}{{/if}}" data-label-copy="{{t "Copy"}}" data-label-copied="{{t "Copied"}}" data-label-copy-code="{{t "Copy code"}}" data-label-copy-failed="{{t "Copy failed"}}" data-label-zoom="{{t "Zoom image"}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,6 +83,7 @@
     </footer>
 
     {{> "side-menu"}}
+    {{> "lightbox"}}
 
     <script type="module" src="{{asset "built/index.js"}}"></script>
     <script type="module" src="{{asset "js/book_locks.js"}}?v=108"></script>

@@ -1,0 +1,196 @@
+/* Hallmark · genre: editorial · theme: Newsprint · design-system: design.md
+ * Technical-content polish: image lightbox, figure captions, code-copy
+ * buttons and the per-lesson share control. */
+#main .post__content figcaption,
+#main .page--page > .post figcaption {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-small-responsive);
+  line-height: 1.45;
+  margin-block-start: var(--space-xs);
+  text-align: start;
+}
+
+#main img.is-zoomable {
+  cursor: zoom-in;
+}
+
+#main img.is-zoomable:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* Image viewer, ported from Writebook's lightbox. The blur is depth — the one
+ * place glass is allowed. Sizes use % so the scrollbar is not double-counted. */
+.lightbox {
+  background-color: oklch(var(--lch-white) / 0.66);
+  block-size: 100dvh;
+  border: 0;
+  inline-size: 100%;
+  inset: 0;
+  margin: auto;
+  max-block-size: unset;
+  max-inline-size: unset;
+  overflow: hidden;
+  padding: var(--space-md) clamp(var(--space-md), 4vw, var(--space-xl));
+}
+
+.lightbox::backdrop {
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  background-color: var(--color-ink);
+  opacity: 0;
+  transition:
+    display var(--dur-short) allow-discrete,
+    opacity var(--dur-short),
+    overlay var(--dur-short) allow-discrete;
+}
+
+.lightbox[open] {
+  display: grid;
+  opacity: 1;
+  place-items: center;
+}
+
+.lightbox[open]::backdrop {
+  opacity: 0.75;
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+
+  .lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.lightbox__figure {
+  display: grid;
+  gap: var(--space-sm);
+  grid-area: 1 / 1;
+  justify-items: center;
+  margin: 0;
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 0;
+}
+
+.lightbox__image {
+  border-radius: var(--radius-plate);
+  box-shadow: 0 0 0 1px var(--color-border);
+  max-block-size: calc(100dvh - (var(--space-md) * 2) - 4rem);
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-small-responsive);
+  line-height: 1.45;
+  max-inline-size: 65ch;
+  text-align: center;
+}
+
+.lightbox__close {
+  align-self: start;
+  grid-area: 1 / 1;
+  justify-self: end;
+  z-index: var(--z-raised);
+}
+
+.lightbox__close-button {
+  --btn-icon-size: 1rem;
+}
+
+/* Copy-code control. Wrapped around each <pre> so the button sits on the
+ * block's paper edge without entering the copied text. */
+.code-block {
+  position: relative;
+}
+
+.code-block pre {
+  padding-inline-end: 5rem;
+}
+
+.code-copy {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  letter-spacing: 0.04em;
+  padding: 0.25em 0.6em;
+  position: absolute;
+  text-transform: uppercase;
+}
+
+.code-copy:hover,
+.code-copy[data-state="copied"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.code-copy[data-state="failed"] {
+  border-color: var(--color-negative);
+  color: var(--color-negative);
+}
+
+/* Lesson meta row: date, reading time and share/copy-link together. */
+.page--page .post__meta-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-block-end: var(--space-sm);
+}
+
+.page--page .post__meta-row .post__meta {
+  margin-block-end: 0;
+}
+
+.post__share {
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: var(--font-small-responsive);
+  gap: 0.35em;
+  line-height: 1.2;
+  padding: 0.2em 0.55em;
+}
+
+.post__share:hover,
+.post__share[data-state="copied"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.post__share[data-state="failed"] {
+  border-color: var(--color-negative);
+  color: var(--color-negative);
+}
+
+.post__share svg {
+  block-size: 1em;
+  inline-size: 1em;
+}
+
+@media print {
+  .lightbox,
+  .code-copy,
+  .post__share {
+    display: none;
+  }
+}

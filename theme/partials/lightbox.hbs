@@ -1,0 +1,12 @@
+<dialog class="lightbox js-lightbox" aria-label="{{t "Image viewer"}}">
+    <figure class="lightbox__figure">
+        <img class="lightbox__image" alt="" data-lightbox-image>
+        <figcaption class="lightbox__caption" data-lightbox-caption hidden></figcaption>
+    </figure>
+    <form method="dialog" class="lightbox__close">
+        <button class="btn lightbox__close-button" type="submit" title="{{t "Close image viewer"}}">
+            {{> "icons/close"}}
+            <span class="for-screen-reader">{{t "Close image viewer (Esc)"}}</span>
+        </button>
+    </form>
+</dialog>
