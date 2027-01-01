@@ -120,5 +120,6 @@ The navigation chrome — site header, off-canvas menu markup, and footer struct
 
 - `house check` — house style gate (JS, CSS, Markdown, YAML, shell lanes).
 - `gscan theme` — Ghost theme compatibility (Ghost 6.x, zero warnings).
+- `./scripts/sync-ghost-theme.sh` — from the repo root, refresh the local Ghost at `ghost.localhost`: bump every `assets/built/screen.css` `@import` `?v=` cache-bust, validate, rebuild the theme zip, rsync `theme/` into the local Ghost content directory, restart the container, and print the served `screen.css` hash.
 
-Both are run from the repo root; see `AGENTS.md`.
+Both checks are run from the repo root; see `AGENTS.md`.

@@ -355,12 +355,15 @@ body:has(#main.book-page) #main {
   margin-inline-start: auto;
 }
 
-/* Match the print control to the list/grid toggles beside it. */
+/* Match the print control to the list/grid toggles beside it. `.btn` sets a
+ * 2.75rem min-block-size from --btn-size, so override it, not only block-size. */
 .book__print {
   --btn-icon-size: 1.05rem;
+  --btn-size: 2rem;
 
   block-size: 2rem;
   inline-size: 2rem;
+  min-block-size: 0;
 }
 
 .book__view-toggle {
