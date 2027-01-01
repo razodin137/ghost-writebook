@@ -451,6 +451,16 @@ function settleBook(book) {
 }
 
 function openBook(book) {
+  if (!book) {
+    return
+  }
+
+  // Locked cards open Portal through book_locks.js, which intercepts the click.
+  if (book.dataset.bookLocked === "true") {
+    book.click()
+    return
+  }
+
   const href = book.dataset.libraryHref
 
   if (href) {

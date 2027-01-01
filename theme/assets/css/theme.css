@@ -1069,3 +1069,13 @@ body:has(#main .post-upgrade-cta) #footer .gh-foot-social a:hover {
   block-size: 0.9rem;
   inline-size: 0.9rem;
 }
+
+/* Lock targets stay hidden between first paint and book_locks.js resolving
+   access from the server-rendered member state, so locked content never
+   flashes. The script drops .book-locks-pending once decided; <noscript>
+   in default.hbs reveals the same targets when scripts do not run. */
+.book-locks-pending .book[data-book-tags],
+.book-locks-pending .book[data-book-slug],
+.book-locks-pending .page--page[data-book-tags] {
+  visibility: hidden;
+}

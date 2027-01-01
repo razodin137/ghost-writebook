@@ -99,7 +99,7 @@
             "locked_books": {
                 "type": "text",
                 "default": "",
-                "description": "Lock books by tag slug: architecture=members; design=paid; travel=tiers:Tier One|Tier Two"
+                "description": "Presentation only, not protection. Set post access in Ghost Admin (Posts > Change access)."
             }
         }
     }

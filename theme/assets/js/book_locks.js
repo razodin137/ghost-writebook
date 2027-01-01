@@ -4,13 +4,15 @@
  * Locked books, mapping public tag slugs to access:
  *   architecture=members; design=paid; travel=tiers:Tier One|Tier Two
  *
- * Ghost has no native tag access, so this theme setting gates what the theme
- * shows; use Ghost's native post visibility when content must be protected
- * server-side.
+ * These are presentation gates, not protection: locked post HTML is still in
+ * the page and readable with JavaScript off. Anything that must stay private
+ * needs Ghost's native post visibility (per-post access in Ghost Admin).
  */
 
-const ACTIVE_SUBSCRIPTION_STATUSES = new Set([ "active", "trialing", "comped", "gift" ])
+const ACTIVE_SUBSCRIPTION_STATUSES = new Set([ "active", "trialing", "past_due", "unpaid", "comped", "gift" ])
 const LOCK_RULE_SEPARATOR = /[;\n]+/
+const MEMBER_CACHE_KEY = "ghost-book-locks:member"
+const PENDING_CLASS = "book-locks-pending"
 
 const LOCK_ICON = "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 4a1.5 1.5 0 0 1 .75 2.8V18a.75.75 0 0 1-1.5 0v-1.2A1.5 1.5 0 0 1 12 14Z\" fill=\"currentColor\"/></svg>"
 
@@ -18,19 +20,53 @@ function normalizeBookValue(value) {
   return String(value || "").trim().toLowerCase()
 }
 
-export function parseBookLocks(config) {
+function parseLockSpec(spec) {
+  const lowerSpec = spec.toLowerCase()
+
+  if (lowerSpec === "members" || lowerSpec === "member") {
+    return { level: "members", tiers: [] }
+  }
+
+  if (lowerSpec === "paid") {
+    return { level: "paid", tiers: [] }
+  }
+
+  if (lowerSpec.startsWith("tiers:")) {
+    const tiers = spec
+      .slice(spec.indexOf(":") + 1)
+      .split("|")
+      .map((tier) => tier.trim())
+      .filter(Boolean)
+
+    if (tiers.length > 0) {
+      return { level: "tiers", tiers }
+    }
+  }
+
+  return null
+}
+
+function parseBookLockRules(config) {
   const locks = new Map()
+  const invalid = []
 
   if (!config) {
-    return locks
+    return { locks, invalid }
   }
 
   String(config)
     .split(LOCK_RULE_SEPARATOR)
-    .forEach((entry) => {
+    .forEach((rawEntry) => {
+      const entry = rawEntry.trim()
+
+      if (!entry) {
+        return
+      }
+
       const separator = entry.indexOf("=")
 
       if (separator === -1) {
+        invalid.push({ entry, reason: "missing =" })
         return
       }
 
@@ -40,31 +76,34 @@ export function parseBookLocks(config) {
         .map(normalizeBookValue)
         .filter(Boolean)
       const spec = entry.slice(separator + 1).trim()
-      const lowerSpec = spec.toLowerCase()
-      let lock = null
 
-      if (lowerSpec === "members" || lowerSpec === "member") {
-        lock = { level: "members", tiers: [] }
-      } else if (lowerSpec === "paid") {
-        lock = { level: "paid", tiers: [] }
-      } else if (lowerSpec.startsWith("tiers:")) {
-        const tiers = spec
-          .slice(spec.indexOf(":") + 1)
-          .split("|")
-          .map((tier) => tier.trim())
-          .filter(Boolean)
-
-        if (tiers.length > 0) {
-          lock = { level: "tiers", tiers }
-        }
+      if (slugs.length === 0) {
+        invalid.push({ entry, reason: "missing tag slug" })
+        return
       }
 
+      const lock = parseLockSpec(spec)
+
       if (!lock) {
+        invalid.push({ entry, reason: `unknown access "${spec}"` })
         return
       }
 
       slugs.forEach((slug) => locks.set(slug, lock))
     })
+
+  return { locks, invalid }
+}
+
+export function parseBookLocks(config) {
+  const { locks, invalid } = parseBookLockRules(config)
+
+  invalid.forEach(({ entry, reason }) => {
+    console.warn(
+      `[ghost-writebook] Ignoring locked books rule "${entry}": ${reason}. ` +
+      "Use \"slug=members\", \"slug=paid\", or \"slug=tiers:Tier One|Tier Two\"."
+    )
+  })
 
   return locks
 }
@@ -145,6 +184,85 @@ export function memberHasBookAccess(lock, member) {
   return false
 }
 
+function normalizeMember(member) {
+  if (!member) {
+    return null
+  }
+
+  const tiers = Array.from(collectMemberTiers(member), (name) => ({ name, slug: "" }))
+  const paid =
+    member.paid === true ||
+    Boolean(member.status && member.status !== "free") ||
+    tiers.length > 0
+
+  return { paid, status: paid ? "paid" : "free", tiers }
+}
+
+/* default.hbs renders the member session server-side, so access is decided
+ * without a round trip. Returns undefined when the template rendered none. */
+function readServerMember() {
+  const data = document.documentElement.dataset
+
+  if (!data.memberState) {
+    return undefined
+  }
+
+  if (data.memberState !== "member") {
+    return null
+  }
+
+  const tiers = (data.memberTiers || "")
+    .split("||")
+    .map(normalizeBookValue)
+    .filter(Boolean)
+    .map((name) => ({ name, slug: "" }))
+
+  return {
+    paid: data.memberPaid === "true",
+    status: data.memberPaid === "true" ? "paid" : "free",
+    tiers
+  }
+}
+
+function writeMemberCache(member) {
+  try {
+    localStorage.setItem(MEMBER_CACHE_KEY, JSON.stringify(member))
+  } catch {
+    // Storage can be unavailable (private mode, quota); the cache is optional.
+  }
+}
+
+function readMemberCache() {
+  let raw
+
+  try {
+    raw = localStorage.getItem(MEMBER_CACHE_KEY)
+  } catch {
+    return undefined
+  }
+
+  if (raw === null) {
+    return undefined
+  }
+
+  try {
+    const cached = JSON.parse(raw)
+
+    if (cached === null) {
+      return null
+    }
+
+    if (Array.isArray(cached.tiers) && typeof cached.paid === "boolean") {
+      return cached
+    }
+  } catch {
+    return undefined
+  }
+
+  return undefined
+}
+
+/* null means signed out, undefined means the request could not be answered. */
 async function fetchCurrentMember() {
   const site = document.documentElement.dataset.ghostSite || window.location.origin
   const base = site.endsWith("/") ? site : `${site}/`
@@ -156,8 +274,12 @@ async function fetchCurrentMember() {
       headers: { Accept: "application/json" }
     })
 
-    if (!response.ok || response.status === 204) {
+    if (response.status === 204) {
       return null
+    }
+
+    if (!response.ok) {
+      return undefined
     }
 
     const text = await response.text()
@@ -170,8 +292,24 @@ async function fetchCurrentMember() {
 
     return data.member || data
   } catch {
-    return null
+    return undefined
   }
+}
+
+async function resolveFallbackMember() {
+  const fetched = await fetchCurrentMember()
+
+  if (fetched === undefined) {
+    const cached = readMemberCache()
+
+    return cached === undefined ? null : cached
+  }
+
+  const member = normalizeMember(fetched)
+
+  writeMemberCache(member)
+
+  return member
 }
 
 function formatTierList(tiers) {
@@ -212,48 +350,83 @@ function lockHeading(lock, subject) {
   return `This post is for ${audience} only.`
 }
 
-function createLockCta(lock, member, subject) {
+const lockCtas = new WeakMap()
+
+function hideElement(element, hidden) {
+  element.hidden = hidden
+  element.style.display = hidden ? "none" : ""
+}
+
+/* The CTA markup is fixed; member state and lock wording are patched in place
+ * so the anchors Portal wired listeners onto stay the same elements. */
+function buildLockCta(subject) {
   const aside = document.createElement("aside")
   const content = document.createElement("div")
   const heading = document.createElement("h2")
   const subheading = document.createElement("h5")
+  const action = document.createElement("a")
+  const signinLine = document.createElement("p")
+  const signinSmall = document.createElement("small")
+  const signin = document.createElement("a")
 
   aside.className = `gh-post-upgrade-cta post-upgrade-cta paywall-cta post-upgrade-cta--locked${subject === "book" ? " book-lock-cta" : ""}`
+  aside.dataset.bookLockCta = subject
   content.className = "gh-post-upgrade-cta-content"
-  heading.textContent = lockHeading(lock, subject)
   subheading.className = "post-upgrade-cta__subheading"
   subheading.textContent = subject === "book" ? "To read this book?" : "To read this post?"
-  content.append(heading, subheading)
-
-  if (member) {
-    const upgrade = document.createElement("a")
-
-    upgrade.className = "gh-btn"
-    upgrade.dataset.portal = "account/plans"
-    upgrade.href = "#/portal/account/plans"
-    upgrade.textContent = "Upgrade your account"
-    content.append(upgrade)
-  } else {
-    const subscribe = document.createElement("a")
-    const signinLine = document.createElement("p")
-    const signinSmall = document.createElement("small")
-    const signin = document.createElement("a")
-
-    subscribe.className = "gh-btn"
-    subscribe.dataset.portal = "signup"
-    subscribe.href = "#/portal/signup"
-    subscribe.textContent = "Subscribe"
-    signin.dataset.portal = "signin"
-    signin.href = "#/portal/signin"
-    signin.textContent = "Sign In"
-    signinSmall.append("Already a member? ", signin)
-    signinLine.append(signinSmall)
-    content.append(subscribe, signinLine)
-  }
-
+  action.className = "gh-btn"
+  signin.dataset.portal = "signin"
+  signin.href = "#/portal/signin"
+  signin.textContent = "Sign In"
+  signinSmall.append("Already a member? ", signin)
+  signinLine.append(signinSmall)
+  content.append(heading, subheading, action, signinLine)
   aside.append(content)
 
   return aside
+}
+
+function updateLockCta(cta, lock, member) {
+  const heading = cta.querySelector("h2")
+  const action = cta.querySelector(".gh-btn")
+  const signinLine = cta.querySelector("p")
+
+  heading.textContent = lockHeading(lock, cta.dataset.bookLockCta)
+
+  if (member) {
+    action.dataset.portal = "account/plans"
+    action.href = "#/portal/account/plans"
+    action.textContent = "Upgrade your account"
+    signinLine.hidden = true
+  } else {
+    action.dataset.portal = "signup"
+    action.href = "#/portal/signup"
+    action.textContent = "Subscribe"
+    signinLine.hidden = false
+  }
+}
+
+function applyLockCta(key, insertAfter, subject, lock, member) {
+  let cta = lockCtas.get(key)
+
+  if (!cta || !cta.isConnected) {
+    cta = buildLockCta(subject)
+    lockCtas.set(key, cta)
+    insertAfter.insertAdjacentElement("afterend", cta)
+  }
+
+  updateLockCta(cta, lock, member)
+}
+
+function removeLockCta(key) {
+  const cta = lockCtas.get(key)
+
+  if (!cta) {
+    return
+  }
+
+  cta.remove()
+  lockCtas.delete(key)
 }
 
 function appendLockIcon(container) {
@@ -264,7 +437,7 @@ function appendLockIcon(container) {
   const lock = document.createElement("span")
   const screenReader = document.createElement("span")
 
-  lock.className = "toc__lock"
+  lock.className = "toc__lock toc__lock--book"
   lock.innerHTML = LOCK_ICON
   screenReader.className = "for-screen-reader"
   screenReader.textContent = "Locked"
@@ -312,27 +485,40 @@ function bindShelfPortal() {
 }
 
 function applyShelfLock(figure, member) {
-  if (figure.dataset.bookLocked === "true") {
-    return
-  }
-
   figure.dataset.bookLocked = "true"
   figure.dataset.bookPortalAction = member ? "account/plans" : "signup"
   figure
     .querySelectorAll(".shelf__face--front, .shelf__face--back")
     .forEach((face) => appendLockOverlay(face))
-  const caption = figure.querySelector("h2")
-  const badge = document.createElement("span")
 
-  badge.className = "book-lock-badge"
-  badge.innerHTML = `${LOCK_ICON}<span>Locked</span>`
-  ;(caption || figure).append(badge)
+  if (!figure.querySelector(".book-lock-badge")) {
+    const caption = figure.querySelector("h2")
+    const badge = document.createElement("span")
+
+    badge.className = "book-lock-badge"
+    badge.innerHTML = `${LOCK_ICON}<span>Locked</span>`
+    ;(caption || figure).append(badge)
+  }
+
   bindShelfPortal()
+}
+
+function clearShelfLock(figure) {
+  delete figure.dataset.bookLocked
+  delete figure.dataset.bookPortalAction
+  figure
+    .querySelectorAll(".book-lock-overlay, .book-lock-badge")
+    .forEach((element) => element.remove())
 }
 
 function applyTocLeafLock(leaf) {
   leaf.classList.add("toc__leaf--book-locked")
   appendLockIcon(leaf.querySelector(".toc__thumbnail"))
+}
+
+function clearTocLeafLock(leaf) {
+  leaf.classList.remove("toc__leaf--book-locked")
+  leaf.querySelectorAll(".toc__lock--book").forEach((element) => element.remove())
 }
 
 function appendLockOverlay(container) {
@@ -348,11 +534,23 @@ function appendLockOverlay(container) {
   container.append(overlay)
 }
 
+function suppressSubscribeCta() {
+  document.getElementById("subscribe-cta")?.remove()
+}
+
 function lockBookPage(book, lock, member) {
-  book.querySelectorAll(".toc, .book__meta-row").forEach((element) => element.remove())
+  book.querySelectorAll(".toc, .book__meta-row").forEach((element) => hideElement(element, true))
   appendLockOverlay(book.querySelector(".book__sidebar"))
   book.dataset.bookLocked = "true"
-  book.insertAdjacentElement("afterend", createLockCta(lock, member, "book"))
+  applyLockCta(book, book, "book", lock, member)
+  suppressSubscribeCta()
+}
+
+function unlockBookPage(book) {
+  book.querySelectorAll(".toc, .book__meta-row").forEach((element) => hideElement(element, false))
+  book.querySelectorAll(".book__sidebar .book-lock-overlay").forEach((element) => element.remove())
+  removeLockCta(book)
+  delete book.dataset.bookLocked
 }
 
 function lockPostPage(page, lock, member) {
@@ -362,10 +560,28 @@ function lockPostPage(page, lock, member) {
     return
   }
 
-  page.querySelectorAll(".post > .post-upgrade-cta").forEach((element) => element.remove())
-  page.querySelectorAll(".post .post__comments").forEach((element) => element.remove())
-  content.hidden = true
-  content.insertAdjacentElement("afterend", createLockCta(lock, member, "post"))
+  page
+    .querySelectorAll(".post > .post-upgrade-cta, .post .post__comments")
+    .forEach((element) => hideElement(element, true))
+  hideElement(content, true)
+  page.dataset.bookLocked = "true"
+  applyLockCta(page, content, "post", lock, member)
+  suppressSubscribeCta()
+}
+
+function unlockPostPage(page) {
+  const content = page.querySelector(".post > .post__content")
+
+  page
+    .querySelectorAll(".post > .post-upgrade-cta, .post .post__comments")
+    .forEach((element) => hideElement(element, false))
+
+  if (content) {
+    hideElement(content, false)
+  }
+
+  removeLockCta(page)
+  delete page.dataset.bookLocked
 }
 
 function parseTargetTags(target) {
@@ -438,13 +654,14 @@ function hasAnyLock(targets, explicitLocks) {
   })
 }
 
-function markLockedTargets(targets, explicitLocks, member) {
+function applyLockState(targets, explicitLocks, member) {
   const seen = new Map()
 
   targets.forEach((target) => {
     const lock = deniedLockForTarget(target, explicitLocks, member, seen)
 
     if (!lock) {
+      clearTargetLock(target)
       return
     }
 
@@ -469,18 +686,153 @@ function markLockedTargets(targets, explicitLocks, member) {
   })
 }
 
+function clearTargetLock(target) {
+  if (target.classList.contains("book") && target.dataset.bookLocked === "true") {
+    unlockBookPage(target)
+    return
+  }
+
+  if (target.classList.contains("page--page") && target.dataset.bookLocked === "true") {
+    unlockPostPage(target)
+    return
+  }
+
+  if (
+    target.classList.contains("toc__leaf") &&
+    target.classList.contains("toc__leaf--book-locked")
+  ) {
+    clearTocLeafLock(target)
+    return
+  }
+
+  if (target.classList.contains("library__book") && target.dataset.bookLocked === "true") {
+    clearShelfLock(target)
+  }
+}
+
+let lockContext = null
+let recheckPromise = null
+let recheckBound = false
+let portalWasOpen = false
+
+/* Portal updates the member session without a page load (checkout, OTC
+ * sign-in). After a Portal close, tab focus or a bfcache restore, refetch the
+ * session and apply the new entitlement to whatever is on screen. */
+async function recheckLocks() {
+  if (!lockContext || recheckPromise) {
+    return recheckPromise
+  }
+
+  recheckPromise = (async () => {
+    try {
+      const fetched = await fetchCurrentMember()
+
+      if (fetched === undefined) {
+        return
+      }
+
+      const member = normalizeMember(fetched)
+
+      writeMemberCache(member)
+      applyLockState(lockContext.targets, lockContext.explicitLocks, member)
+    } finally {
+      recheckPromise = null
+    }
+  })()
+
+  return recheckPromise
+}
+
+function checkPortalState() {
+  const open = Boolean(document.querySelector("#ghost-portal-root iframe[title='portal-popup']"))
+
+  if (open) {
+    portalWasOpen = true
+    return
+  }
+
+  if (portalWasOpen) {
+    portalWasOpen = false
+    recheckLocks()
+  }
+}
+
+function observePortalRoot(root) {
+  const observer = new MutationObserver(checkPortalState)
+
+  observer.observe(root, { childList: true, subtree: true })
+  checkPortalState()
+}
+
+function bindPortalClose() {
+  const root = document.getElementById("ghost-portal-root")
+
+  if (root) {
+    observePortalRoot(root)
+    return
+  }
+
+  const bodyObserver = new MutationObserver(() => {
+    const added = document.getElementById("ghost-portal-root")
+
+    if (added) {
+      bodyObserver.disconnect()
+      observePortalRoot(added)
+    }
+  })
+
+  bodyObserver.observe(document.body, { childList: true })
+}
+
+function bindRecheck() {
+  if (recheckBound) {
+    return
+  }
+
+  recheckBound = true
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      recheckLocks()
+    }
+  })
+  window.addEventListener("focus", recheckLocks)
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      recheckLocks()
+    }
+  })
+  bindPortalClose()
+}
+
 export async function initBookLocks() {
-  const explicitLocks = parseBookLocks(document.documentElement.dataset.bookLocks)
+  const root = document.documentElement
+  const explicitLocks = parseBookLocks(root.dataset.bookLocks)
   const targets = [
     ...document.querySelectorAll("[data-book-tags], [data-book-slug], [data-book-slugs]")
   ]
 
-  if (!hasAnyLock(targets, explicitLocks)) {
-    return
-  }
+  try {
+    if (!hasAnyLock(targets, explicitLocks)) {
+      return
+    }
 
-  const member = await fetchCurrentMember()
-  markLockedTargets(targets, explicitLocks, member)
+    lockContext = { targets, explicitLocks }
+    bindRecheck()
+
+    const serverMember = readServerMember()
+
+    if (serverMember !== undefined) {
+      writeMemberCache(serverMember)
+      applyLockState(targets, explicitLocks, serverMember)
+      return
+    }
+
+    const member = await resolveFallbackMember()
+
+    applyLockState(targets, explicitLocks, member)
+  } finally {
+    root.classList.remove(PENDING_CLASS)
+  }
 }
 
 initBookLocks()

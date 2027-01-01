@@ -24,6 +24,18 @@ Dope's navigation is ported on top of the Writebook shell: logo + burger header,
 - **Selectable background color.** Ghost Admin → Settings → Design & branding → Theme settings → Background color sets the light-mode page background (default `#F7F3EB`, the Newsprint paper); dark mode keeps the night edition.
 - **Comments on posts.** Ghost's member comments render below every post by default when Comments are enabled in Ghost Admin → Settings → Membership. Turn off **Show comments** in Theme settings to hide the section.
 
+## Book locks are presentation gates, not protection
+
+The **Locked books** theme setting (`locked_books`, written as `architecture=members; design=paid; travel=tiers:Tier One|Tier Two`) only controls presentation: the lock badge and overlay on shelf cards and TOC leaves, the locked book/post CTA, and the subscribe/footer CTA. **It is not content protection.** Locked post HTML is still rendered in the page and is visible with JavaScript off, or by viewing the page source.
+
+Anything that must actually stay private has to use Ghost's native post visibility, set per post in Ghost Admin:
+
+1. Ghost Admin → **Posts**.
+2. Filter or select all posts in the tag you want to protect.
+3. Right-click the selection → **Change access** → choose **Members only**, **Paid members only**, or **Specific tier(s)**.
+
+Set every post that must be protected individually (batch-select the tag's posts and change their access together, then check each post). If only free members may read a book, set each of its posts to Members only; if only paid members of a certain tier may read it, set each post to that tier. Ghost withholds the content server-side that way; the theme setting cannot.
+
 ## Install
 
 1. Zip this folder's contents (`theme/` at the archive root) or upload `ghost-writebook-theme.zip` from the repo root.

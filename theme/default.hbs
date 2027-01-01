@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}" data-book-locks="{{@custom.locked_books}}">
+<html lang="{{@site.locale}}" class="{{#if @custom.locked_books}}book-locks-pending{{/if}}" data-ghost-site="{{@site.url}}" data-ghost-api="{{content_api_url}}" data-ghost-key="{{content_api_key}}" data-ghost-locale="{{@site.locale}}" data-book-locks="{{@custom.locked_books}}" data-member-state="{{#if @member}}member{{else}}visitor{{/if}}" data-member-paid="{{#if @member.paid}}true{{else}}false{{/if}}" data-member-tiers="{{#if @member}}{{#foreach @member.subscriptions}}{{#match status "!=" "canceled"}}{{#if tier.slug}}{{tier.slug}}||{{/if}}{{#if tier.name}}{{tier.name}}||{{/if}}{{/match}}{{/foreach}}{{/if}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,15 @@
         {{/get}}
     {{/is}}
     <link rel="stylesheet" href="{{asset "built/screen.css"}}">
+    <noscript>
+        <style>
+            .book-locks-pending .book[data-book-tags],
+            .book-locks-pending .book[data-book-slug],
+            .book-locks-pending .page--page[data-book-tags] {
+                visibility: visible;
+            }
+        </style>
+    </noscript>
     {{!-- Theme setting: light-mode background; the night edition keeps its own paper. --}}
     <style>
         @media (prefers-color-scheme: light) {
@@ -76,7 +85,7 @@
     {{> "side-menu"}}
 
     <script type="module" src="{{asset "built/index.js"}}"></script>
-    <script type="module" src="{{asset "js/book_locks.js"}}?v=107"></script>
+    <script type="module" src="{{asset "js/book_locks.js"}}?v=108"></script>
     {{ghost_foot}}
 </body>
 </html>
