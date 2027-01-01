@@ -1,10 +1,19 @@
 /* Print mode for the per-book print document emitted by tag.hbs. The ?print
  * query is the shareable entry point, so the fork's print page maps onto the
  * book's own URL with a mode switch instead of a separate route.
+ *
+ * Posts and pages print themselves in place: their buttons call the browser
+ * print dialog and print.css strips the page chrome around the article.
  */
 const PRINT_QUERY = "print"
 
 export function initPrintView() {
+  document.querySelectorAll("[data-print-current], [data-print-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      window.print()
+    })
+  })
+
   const printBook = document.querySelector("[data-print-book]")
 
   if (!printBook) {
@@ -13,7 +22,6 @@ export function initPrintView() {
 
   const { body } = document
   const trigger = document.querySelector("[data-print-book-link]")
-  const printButton = document.querySelector("[data-print-action]")
 
   const isPrintRequest = () => new URLSearchParams(window.location.search).has(PRINT_QUERY)
 
@@ -47,10 +55,6 @@ export function initPrintView() {
     }
 
     showPrintLayout()
-  })
-
-  printButton?.addEventListener("click", () => {
-    window.print()
   })
 
   window.addEventListener("popstate", () => {

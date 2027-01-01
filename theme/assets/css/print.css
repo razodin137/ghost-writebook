@@ -179,8 +179,20 @@ body:not(.print-layout) .print-book {
 }
 
 @media print {
+  #subscribe-cta,
+  .off-canvas,
+  .dimmer,
+  #main .page--page .post__meta-row,
+  #main .page--page .post__byline-row,
+  #main .page--page .post__written-by,
+  #main .page--page .post__comments,
+  #main .page--page .post-upgrade-cta,
   .print-actions {
     display: none;
+  }
+
+  body {
+    background: #fff;
   }
 
   body.print-layout {
@@ -213,7 +225,11 @@ body:not(.print-layout) .print-book {
   .print-leaf figure,
   .print-leaf img,
   .print-leaf pre,
-  .print-leaf blockquote {
+  .print-leaf blockquote,
+  .page--page .post figure,
+  .page--page .post img,
+  .page--page .post pre,
+  .page--page .post blockquote {
     break-inside: avoid;
   }
 }

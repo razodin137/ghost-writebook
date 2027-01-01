@@ -142,7 +142,7 @@
   color: var(--color-negative);
 }
 
-/* Lesson meta row: date, reading time and share/copy-link together. */
+/* Lesson meta row: date and reading time; copy and print sit by the byline. */
 .page--page .post__meta-row {
   align-items: center;
   display: flex;
@@ -157,7 +157,8 @@
 }
 
 .post__share,
-.post__print {
+.post__print,
+.post__copy {
   align-items: center;
   background-color: transparent;
   border: 1px solid var(--color-border);
@@ -172,29 +173,43 @@
   padding: 0.2em 0.55em;
 }
 
+.post__print {
+  aspect-ratio: 1;
+  justify-content: center;
+  line-height: 1;
+  padding: 0.2em;
+}
+
 .post__share:hover,
-.post__share[data-state="copied"],
-.post__print:hover {
+.post__print:hover,
+.post__copy:hover,
+.post__copy[data-state="copied"] {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
-.post__share[data-state="failed"] {
+.post__copy[data-state="failed"] {
   border-color: var(--color-negative);
   color: var(--color-negative);
 }
 
-.post__share svg,
-.post__print svg {
+.post__share svg {
   block-size: 1em;
   inline-size: 1em;
+}
+
+.post__print svg,
+.post__copy svg {
+  block-size: 1.25em;
+  inline-size: 1.25em;
 }
 
 @media print {
   .lightbox,
   .code-copy,
   .post__share,
-  .post__print {
+  .post__print,
+  .post__copy {
     display: none;
   }
 }

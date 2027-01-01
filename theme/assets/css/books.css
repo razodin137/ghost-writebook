@@ -355,6 +355,14 @@ body:has(#main.book-page) #main {
   margin-inline-start: auto;
 }
 
+/* Match the print control to the list/grid toggles beside it. */
+.book__print {
+  --btn-icon-size: 1.05rem;
+
+  block-size: 2rem;
+  inline-size: 2rem;
+}
+
 .book__view-toggle {
   align-items: center;
   background-color: transparent;

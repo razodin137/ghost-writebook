@@ -4,6 +4,14 @@
 
 {{#contentFor "main"}}
 <div class="page--page">
+    {{#if @custom.enable_print_view}}
+        <div class="page__actions">
+            <button class="post__print" type="button" data-print-current>
+                {{> "icons/print"}}
+                <span class="for-screen-reader">{{t "Print or save as PDF"}}</span>
+            </button>
+        </div>
+    {{/if}}
     {{#if @page.show_title_and_feature_image}}
     <h1 class="book__title txt-xx-large txt-align-start margin-block-end">{{title}}</h1>
     {{#if feature_image}}

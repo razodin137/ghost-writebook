@@ -95,9 +95,31 @@ body:has(#main.books) #main {
   color: var(--color-accent);
 }
 
-/* Post byline and closing author credits. */
-#main .post__byline {
+/* Post byline with the copy and print controls, plus closing author credits. */
+#main .post__byline-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: space-between;
   margin-block: var(--space-sm) var(--space-md);
+}
+
+#main .post__byline {
+  margin: 0;
+}
+
+#main .post__actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-xs);
+  margin-inline-start: auto;
+}
+
+#main .page__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: var(--space-sm);
 }
 
 #main .post__byline a {
@@ -142,10 +164,30 @@ body:has(#main.books) #main {
 }
 
 #main .post__written-by {
+  align-items: flex-start;
   border-block-start: 1px solid var(--color-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: space-between;
   margin-block-start: var(--space-2xl);
   padding-block-start: var(--space-lg);
   text-align: start;
+}
+
+#main .post__written-by .post__share {
+  background-color: var(--color-paper);
+  border-color: var(--color-border);
+  color: var(--color-ink);
+  flex-shrink: 0;
+  font-weight: 600;
+  padding: 0.45em 0.9em;
+}
+
+#main .post__written-by .post__share:hover {
+  background-color: var(--color-paper-2);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 #main .post__written-by-label {
@@ -989,6 +1031,18 @@ body:has(#main .post-upgrade-cta) #main .post__written-by::before {
 
 body:has(#main .post-upgrade-cta) #main .post__written-by-label {
   color: oklch(var(--lch-always-white) / 0.6);
+}
+
+body:has(#main .post-upgrade-cta) #main .post__written-by .post__share {
+  background-color: transparent;
+  border-color: oklch(var(--lch-always-white) / 0.28);
+  color: var(--color-always-white);
+}
+
+body:has(#main .post-upgrade-cta) #main .post__written-by .post__share:hover {
+  border-color: var(--color-always-white);
+  color: var(--color-always-white);
+  opacity: 0.8;
 }
 
 body:has(#main .post-upgrade-cta) #footer a {

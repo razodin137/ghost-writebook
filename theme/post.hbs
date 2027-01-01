@@ -42,43 +42,47 @@
                     {{> "post-meta"}}
                 {{/if}}
             {{/if}}
-            <a class="post__print" href="{{primary_tag.url}}?print">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>{{t "Print or save as PDF"}}</span>
-            </a>
-            <button class="post__share" type="button" data-share-link
-                    data-url="{{url absolute="true"}}"
-                    data-title="{{title}}"
-                    data-label-share="{{t "Share"}}"
-                    data-label-copy="{{t "Copy link"}}"
-                    data-label-copied="{{t "Link copied"}}"
-                    data-label-failed="{{t "Copy failed"}}"
-                    data-status-copied="{{t "Lesson link copied to clipboard"}}">
-                {{> "icons/share"}}
-                <span class="post__share-label">{{t "Share"}}</span>
-                <span class="for-screen-reader" role="status"></span>
-            </button>
         </div>
         <h1 class="book__title txt-xx-large txt-align-start margin-block-end">{{title}}</h1>
         {{#if custom_excerpt}}
             <p class="post__excerpt">{{custom_excerpt}}</p>
         {{/if}}
-        {{#if @custom.show_authors}}
-            {{#foreach authors}}
-                {{#if @first}}
-                    <p class="post__byline">
-                        <a href="{{url}}">
-                            {{#if profile_image}}
-                                <img class="post__byline-avatar" src="{{img_url profile_image size="xs" format="webp"}}" alt="">
-                            {{else}}
-                                <span class="post__byline-avatar post__byline-avatar--fallback" aria-hidden="true">{{> "icons/avatar"}}</span>
-                            {{/if}}
-                            <span class="post__byline-name" data-author-first-name="{{name}}">{{name}}</span>
-                        </a>
-                    </p>
+        <div class="post__byline-row">
+            {{#if @custom.show_authors}}
+                {{#foreach authors}}
+                    {{#if @first}}
+                        <p class="post__byline">
+                            <a href="{{url}}">
+                                {{#if profile_image}}
+                                    <img class="post__byline-avatar" src="{{img_url profile_image size="xs" format="webp"}}" alt="">
+                                {{else}}
+                                    <span class="post__byline-avatar post__byline-avatar--fallback" aria-hidden="true">{{> "icons/avatar"}}</span>
+                                {{/if}}
+                                <span class="post__byline-name" data-author-first-name="{{name}}">{{name}}</span>
+                            </a>
+                        </p>
+                    {{/if}}
+                {{/foreach}}
+            {{/if}}
+            <div class="post__actions">
+                <button class="post__copy" type="button" data-copy-link
+                        data-url="{{url absolute="true"}}"
+                        data-label-copy="{{t "Copy link"}}"
+                        data-label-copied="{{t "Link copied"}}"
+                        data-label-failed="{{t "Copy failed"}}"
+                        data-status-copied="{{t "Lesson link copied to clipboard"}}">
+                    {{> "icons/link"}}
+                    <span class="post__copy-label">{{t "Copy link"}}</span>
+                    <span class="for-screen-reader" role="status"></span>
+                </button>
+                {{#if @custom.enable_print_view}}
+                    <button class="post__print" type="button" data-print-current>
+                        {{> "icons/print"}}
+                        <span class="for-screen-reader">{{t "Print or save as PDF"}}</span>
+                    </button>
                 {{/if}}
-            {{/foreach}}
-        {{/if}}
+            </div>
+        </div>
         {{#if feature_image}}
             <figure class="post__feature-image">
                 <img
@@ -102,18 +106,24 @@
         {{#unless access}}
             {{> "post-upgrade-cta"}}
         {{/unless}}
-        {{#if @custom.show_authors}}
-            {{#if authors}}
-                <section class="post__written-by" aria-label="{{t "Written by"}}">
-                    <p class="post__written-by-label txt-caps txt-small--responsive txt-subtle">{{t "Written by"}}</p>
-                    <div class="post__written-by-authors">
-                        {{#foreach authors}}
-                            <a href="{{url}}">{{name}}</a>
-                        {{/foreach}}
+        <section class="post__written-by" aria-label="{{t "Written by"}}">
+            {{#if @custom.show_authors}}
+                {{#if authors}}
+                    <div class="post__written-by-credits">
+                        <p class="post__written-by-label txt-caps txt-small--responsive txt-subtle">{{t "Written by"}}</p>
+                        <div class="post__written-by-authors">
+                            {{#foreach authors}}
+                                <a href="{{url}}">{{name}}</a>
+                            {{/foreach}}
+                        </div>
                     </div>
-                </section>
+                {{/if}}
             {{/if}}
-        {{/if}}
+            <a class="post__share" href="#/share" data-portal="share">
+                {{> "icons/share"}}
+                <span>{{t "Share"}}</span>
+            </a>
+        </section>
         {{#if @custom.show_comments}}
             {{#if @site.comments_enabled}}
                 {{#if access}}

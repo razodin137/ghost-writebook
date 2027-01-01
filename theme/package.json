@@ -100,6 +100,11 @@
                 "type": "text",
                 "default": "",
                 "description": "Presentation only, not protection. Set post access in Ghost Admin (Posts > Change access)."
+            },
+            "enable_print_view": {
+                "type": "boolean",
+                "default": true,
+                "description": "Show the print view. Allows readers to print or save an entire book or course to PDF."
             }
         }
     }

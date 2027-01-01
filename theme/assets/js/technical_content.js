@@ -1,13 +1,12 @@
 /* Technical content polish for lesson and page bodies: image lightbox with
- * figure captions, copy buttons on code blocks, and the per-lesson share or
- * copy-link control. */
+ * figure captions, copy buttons on code blocks, and the copy-link control. */
 const DESCRIPTOR_SPLIT = /\s+/
 const TRAILING_NEWLINE = /\n$/
 
 export function initTechnicalContent() {
   setupLightbox()
   setupCodeCopy()
-  setupShareLinks()
+  setupCopyLink()
 }
 
 function contentLabels() {
@@ -203,46 +202,28 @@ function addCopyButton(pre, labels) {
   })
 }
 
-function setupShareLinks() {
-  document.querySelectorAll("[data-share-link]").forEach((button) => {
-    if (button.dataset.shareBound === "true") {
+function setupCopyLink() {
+  document.querySelectorAll("[data-copy-link]").forEach((button) => {
+    if (button.dataset.copyLinkBound === "true") {
       return
     }
 
-    button.dataset.shareBound = "true"
-    bindShareButton(button)
+    button.dataset.copyLinkBound = "true"
+    bindCopyLink(button)
   })
 }
 
-function bindShareButton(button) {
-  const label = button.querySelector(".post__share-label")
+function bindCopyLink(button) {
+  const label = button.querySelector(".post__copy-label")
   const status = button.querySelector("[role='status']")
   const url = button.dataset.url || window.location.href
-  const title = button.dataset.title || document.title
-  const labelShare = button.dataset.labelShare || "Share"
   const labelCopy = button.dataset.labelCopy || "Copy link"
   const labelCopied = button.dataset.labelCopied || "Link copied"
   const labelFailed = button.dataset.labelFailed || "Copy failed"
   const statusCopied = button.dataset.statusCopied || "Lesson link copied to clipboard"
-  const canShare = typeof navigator.share === "function"
   let resetTimer = 0
 
-  if (!canShare && label) {
-    label.textContent = labelCopy
-  }
-
   button.addEventListener("click", async () => {
-    if (canShare) {
-      try {
-        await navigator.share({ title, url })
-        return
-      } catch (error) {
-        if (error && error.name === "AbortError") {
-          return
-        }
-      }
-    }
-
     const copied = await copyToClipboard(url)
 
     window.clearTimeout(resetTimer)
@@ -258,7 +239,7 @@ function bindShareButton(button) {
     button.dataset.state = copied ? "copied" : "failed"
     resetTimer = window.setTimeout(() => {
       if (label) {
-        label.textContent = canShare ? labelShare : labelCopy
+        label.textContent = labelCopy
       }
 
       if (status) {

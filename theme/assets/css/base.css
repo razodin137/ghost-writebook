@@ -36,6 +36,14 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Portal, Share and Sodo Search lock page scroll by setting an inline
+ * margin-right equal to the scrollbar width. The stable gutter already
+ * reserves that space, so their compensation narrows the page a second
+ * time and shifts the layout left. Keep the gutter and neutralize it. */
+body {
+  margin-right: 0 !important;
+}
+
 /* Headings are roman, always — emphasis is weight and size, never italic. */
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-display);
